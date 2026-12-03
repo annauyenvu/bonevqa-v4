@@ -83,7 +83,7 @@ This part of the package backs the final configuration of the M.S. thesis and of
 | `yolo_pilot/datasets/` | Fold image lists, inner cross-fitting lists, box annotations in JSON (`gt.json`), BTXRD-VQA question-answer files and vocabulary (images and label files not included) |
 | `yolo_pilot/runs/pred/`, `eval/`, `frcnn/` | Raw detector predictions of every fold and detector evaluations |
 | `yolo_pilot/runs/summary_final/` | `summary.json` and `bang_tong_hop.md`: every five-fold number of the final system |
-| `paper_jf/` | Post hoc analyses of the manuscript: detector × training-regime factorial and same-image comparison of all methods |
+| `paper_jf/` | Post hoc analyses of the manuscript: detector × training-regime factorial, same-image comparison of all methods, detector-statistics baselines and reliability (`pack1.py`), locked external evaluation (`ext_*.py`) and question families (`qa_families.py`) |
 | `thesis_jf/` | Script that turns `summary.json` into the number cells of the thesis (`results_jf.json`) |
 
 ### Offline procedure for one outer fold (Algorithm 1 of the manuscript)
@@ -102,18 +102,22 @@ The steps below are what `yolo_pilot/code/lane_gpu.sh`, `lane_cpu.sh` and `lane_
 
 Run from the repository root after `python tools/relocate.py`. The commands marked *CPU* read only stored files; they were rerun on a clean copy of this repository and reproduced the committed files with zero numeric difference.
 
-| Result (thesis table label; manuscript table) | Stored files | Command |
+| Result (thesis table label; table of the revised manuscript, December 2026) | Stored files | Command |
 |---|---|---|
 | Detector comparison on fold 0 (`detcmp`; Table VIII) | `yolo_pilot/runs/eval/fold0_fa.json`, `fold0_cross.json` | `yolo_pilot/code/eval_detectors.py`, `eval_cross.py` (need images and weights) |
-| Detector at its own operating point and at the proposal levels, five folds (`detop`; Table IX) | `yolo_pilot/runs/summary_final/summary.json` (`detector`) | *CPU* `python3 -I yolo_pilot/code/summary_final.py` |
-| Fold-0 decomposition and detector × regime factorial (`decomp`; Table X) | `v4_grounded_next/runs/yolo_ablation/fold_0/*_test.json`; `paper_jf/results/regime_factorial_fold0.json` | *CPU* `python -I paper_jf/analysis/regime_factorial_fold0.py` |
-| Proposal levels with placebo and oracle boxes (`jfground`; Table XI) | `yolo_pilot/runs/sweep_analysis/fold0.json`; `yolo_ablation/fold_0/compare_test_loc_r*.json` | `yolo_pilot/code/sweep_analysis.py report` |
-| Five-fold ladder V4 → JF, hardware-free subset (`jffolds`, `jfhw`; Table XII) | `yolo_pilot/runs/summary_final/summary.json`, `bang_tong_hop.md`; `yolo_ablation/fold_<f>/compare_test_*.json` | *CPU* `python3 -I yolo_pilot/code/summary_final.py` |
+| Detector at its own operating point and at the proposal levels, five folds (`detop`; thesis only) | `yolo_pilot/runs/summary_final/summary.json` (`detector`) | *CPU* `python3 -I yolo_pilot/code/summary_final.py` |
+| Fold-0 decomposition and detector × regime factorial (`decomp`; Table IX) | `v4_grounded_next/runs/yolo_ablation/fold_0/*_test.json`; `paper_jf/results/regime_factorial_fold0.json` | *CPU* `python -I paper_jf/analysis/regime_factorial_fold0.py` |
+| Proposal levels with placebo and oracle boxes (`jfground`; Table X) | `yolo_pilot/runs/sweep_analysis/fold0.json`; `yolo_ablation/fold_0/compare_test_loc_r*.json` | `yolo_pilot/code/sweep_analysis.py report` |
+| Five-fold ladder V4 → JF, hardware-free subset (`jffolds`, `jfhw`; Table XI) | `yolo_pilot/runs/summary_final/summary.json`, `bang_tong_hop.md`; `yolo_ablation/fold_<f>/compare_test_*.json` | *CPU* `python3 -I yolo_pilot/code/summary_final.py` |
 | Same-image comparison with image-only classifiers and FAVP/LaPA/Lens-style arms (Table XIV) | `paper_jf/results/compare_methods.json` | *CPU* `python -I paper_jf/analysis/compare_methods.py` |
-| Bone-tumor questions and per-class recall (`jfbtxrd`, `jfclass`; Table XV) | `v4_grounded_next/runs/joint/fold_<f>/JF_*_btxrd_{test,external}.json`, `compare_btxrd_*_JF_vs_J.json` | *CPU* `summary_final.py` |
-| Knowledge latent prompt and reference information (`kgres`, `refres`; Table XVI) | `joint/fold_0/kg_report_K.json`, `compare_btxrd_*_kg.json`, `ref_*.json` | `v4_grounded_next/scripts/kg_report.py`, `reference_analyze.py` |
-| Confidence layer (`trustjf`; Table XVII) | `joint/fold_<f>/trust_JF_*_eval.json`, `trust_J_*_eval.md` | `v4_grounded_next/scripts/trust_fit.py`, `selective_report.py` |
-| Deployed service: latency, API tests, parity (`latency`, `apitests`; Table XVIII) | `v4_grounded_next/demo_jf/benchmark.json`, `api_tests.json` | `benchmark.py`, `api_tests.py`, `parity_check.py` (need weights) |
+| JF against its own detector: YOLO-only, late fusions of Base with detector statistics, fallbacks when no box is proposed (Table XIII) | `paper_jf/results/pack1.json` | *CPU* `python -I paper_jf/analysis/pack1.py` |
+| Missed fractures, calibration (ECE, Brier), risk–coverage and NPV of released "no" answers (Table XVIII) | `paper_jf/results/pack1.json` | *CPU* `python -I paper_jf/analysis/pack1.py` |
+| External evaluation of JF on GRAZPEDWRI-DX under a protocol locked before the run (Table XV) | `v4_grounded_next/runs/external_grazped/` (`PROTOCOL.md` and its SHA-256, `frozen_artifacts.json` with checkpoint, detector and trust-file hashes, detector boxes `yolo_fold<f>.json`, JF predictions `jf_fold<f>.json`); `paper_jf/results/external_jf.json` | `paper_jf/analysis/ext_yolo.py prep|predict <f>`, `ext_jf.py run <f>` (need images and weights); *CPU* `python -I paper_jf/analysis/ext_analyze.py` (box metrics also need `folder_structure.zip` of the GRAZPEDWRI-DX release in `.evaluation_runtime/data/external_grazpedwri/raw/`) |
+| Exact match of JF and V4 by question family, same inference path (Table XVI) | `v4_grounded_next/runs/qa_families/{JF,V4}_fold<f>.json`; `paper_jf/results/qa_families.json` | `paper_jf/analysis/qa_families.py run <arm> <f>` (needs checkpoints); *CPU* `python -I paper_jf/analysis/qa_families.py analyze` |
+| Bone-tumor questions and per-class recall (`jfbtxrd`, `jfclass`; Table XVII) | `v4_grounded_next/runs/joint/fold_<f>/JF_*_btxrd_{test,external}.json`, `compare_btxrd_*_JF_vs_J.json` | *CPU* `summary_final.py` |
+| Knowledge latent prompt and reference information (`kgres`, `refres`; Section IV-L) | `joint/fold_0/kg_report_K.json`, `compare_btxrd_*_kg.json`, `ref_*.json` | `v4_grounded_next/scripts/kg_report.py`, `reference_analyze.py` |
+| Confidence layer (`trustjf`; thesis only) | `joint/fold_<f>/trust_JF_*_eval.json`, `trust_J_*_eval.md` | `v4_grounded_next/scripts/trust_fit.py`, `selective_report.py` |
+| Deployed service: latency, API tests, parity (`latency`, `apitests`; thesis only) | `v4_grounded_next/demo_jf/benchmark.json`, `api_tests.json` | `benchmark.py`, `api_tests.py`, `parity_check.py` (need weights) |
 | All number cells of the thesis results chapter | `thesis_jf/results_jf.json` | *CPU* `python3 -I thesis_jf/gen_jf.py` |
 
 The V4-era results (main five-fold study, seed-43 controls, late fusion, availability strata, GRAZPEDWRI-DX, question wording) are reproduced by the commands in the previous section.
