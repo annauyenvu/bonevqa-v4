@@ -1,0 +1,322 @@
+{
+ "lambda": 0.5,
+ "n": 791,
+ "acc_anh": 0.381,
+ "acc_anh_vi_tri": 0.451,
+ "sua_dung": 74,
+ "lam_sai": 18,
+ "theo_lop": {
+  "giant cell tumor": {
+   "n": 62,
+   "do_nhay_anh": 0.0,
+   "do_nhay_anh_vi_tri": 0.0
+  },
+  "multiple osteochondromas": {
+   "n": 136,
+   "do_nhay_anh": 0.051,
+   "do_nhay_anh_vi_tri": 0.485
+  },
+  "osteochondroma": {
+   "n": 245,
+   "do_nhay_anh": 0.89,
+   "do_nhay_anh_vi_tri": 0.853
+  },
+  "osteofibroma": {
+   "n": 19,
+   "do_nhay_anh": 0.0,
+   "do_nhay_anh_vi_tri": 0.0
+  },
+  "osteosarcoma": {
+   "n": 121,
+   "do_nhay_anh": 0.57,
+   "do_nhay_anh_vi_tri": 0.57
+  },
+  "other benign bone tumor": {
+   "n": 62,
+   "do_nhay_anh": 0.0,
+   "do_nhay_anh_vi_tri": 0.016
+  },
+  "other malignant bone tumor": {
+   "n": 32,
+   "do_nhay_anh": 0.0,
+   "do_nhay_anh_vi_tri": 0.0
+  },
+  "simple bone cyst": {
+   "n": 102,
+   "do_nhay_anh": 0.069,
+   "do_nhay_anh_vi_tri": 0.088
+  },
+  "synovial osteochondroma": {
+   "n": 12,
+   "do_nhay_anh": 0.0,
+   "do_nhay_anh_vi_tri": 0.25
+  }
+ },
+ "ca_sua_dung": [
+  [
+   "multiple osteochondromas",
+   "osteochondroma",
+   46
+  ],
+  [
+   "multiple osteochondromas",
+   "osteosarcoma",
+   15
+  ],
+  [
+   "osteosarcoma",
+   "osteochondroma",
+   6
+  ],
+  [
+   "synovial osteochondroma",
+   "osteochondroma",
+   3
+  ],
+  [
+   "simple bone cyst",
+   "osteochondroma",
+   2
+  ],
+  [
+   "osteochondroma",
+   "multiple osteochondromas",
+   1
+  ],
+  [
+   "other benign bone tumor",
+   "osteochondroma",
+   1
+  ]
+ ],
+ "vi_du": [
+  {
+   "image_id": "BT_IMG000454",
+   "center": 1,
+   "truth": "simple bone cyst",
+   "anh": "osteochondroma",
+   "anh_vi_tri": "simple bone cyst",
+   "bones": [
+    "hand"
+   ],
+   "joints": [],
+   "age": 53,
+   "sex": "male"
+  },
+  {
+   "image_id": "BT_IMG000660",
+   "center": 1,
+   "truth": "multiple osteochondromas",
+   "anh": "osteochondroma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "tibia",
+    "fibula",
+    "femur"
+   ],
+   "joints": [],
+   "age": 10,
+   "sex": "male"
+  },
+  {
+   "image_id": "BT_IMG000662",
+   "center": 1,
+   "truth": "multiple osteochondromas",
+   "anh": "osteosarcoma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "tibia",
+    "fibula",
+    "femur"
+   ],
+   "joints": [],
+   "age": 10,
+   "sex": "male"
+  },
+  {
+   "image_id": "BT_IMG000663",
+   "center": 1,
+   "truth": "multiple osteochondromas",
+   "anh": "osteochondroma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "tibia",
+    "fibula",
+    "femur"
+   ],
+   "joints": [],
+   "age": 10,
+   "sex": "male"
+  },
+  {
+   "image_id": "BT_IMG000664",
+   "center": 1,
+   "truth": "multiple osteochondromas",
+   "anh": "osteosarcoma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "tibia",
+    "fibula",
+    "femur"
+   ],
+   "joints": [],
+   "age": 10,
+   "sex": "male"
+  },
+  {
+   "image_id": "BT_IMG000670",
+   "center": 1,
+   "truth": "multiple osteochondromas",
+   "anh": "osteochondroma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "tibia",
+    "fibula",
+    "femur"
+   ],
+   "joints": [],
+   "age": 10,
+   "sex": "female"
+  },
+  {
+   "image_id": "BT_IMG000702",
+   "center": 1,
+   "truth": "simple bone cyst",
+   "anh": "osteochondroma",
+   "anh_vi_tri": "simple bone cyst",
+   "bones": [
+    "foot"
+   ],
+   "joints": [],
+   "age": 53,
+   "sex": "male"
+  },
+  {
+   "image_id": "BT_IMG000913",
+   "center": 1,
+   "truth": "multiple osteochondromas",
+   "anh": "osteochondroma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "tibia",
+    "fibula",
+    "femur"
+   ],
+   "joints": [],
+   "age": 21,
+   "sex": "female"
+  }
+ ],
+ "vi_du_lam_sai": [
+  {
+   "image_id": "BT_IMG000108",
+   "truth": "osteosarcoma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "ulna"
+   ],
+   "joints": []
+  },
+  {
+   "image_id": "BT_IMG000110",
+   "truth": "osteosarcoma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "ulna"
+   ],
+   "joints": []
+  },
+  {
+   "image_id": "BT_IMG000111",
+   "truth": "osteosarcoma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "ulna"
+   ],
+   "joints": []
+  },
+  {
+   "image_id": "BT_IMG000140",
+   "truth": "osteosarcoma",
+   "anh_vi_tri": "multiple osteochondromas",
+   "bones": [
+    "radius"
+   ],
+   "joints": []
+  },
+  {
+   "image_id": "BT_IMG000303",
+   "truth": "osteochondroma",
+   "anh_vi_tri": "simple bone cyst",
+   "bones": [
+    "foot"
+   ],
+   "joints": []
+  }
+ ],
+ "tuoi_train": {
+  "osteosarcoma": {
+   "n": 165,
+   "trung_vi": 31.0,
+   ">=40": 72,
+   ">=60": 43,
+   "<20": 69
+  },
+  "other malignant bone tumor": {
+   "n": 12,
+   "trung_vi": 55.0,
+   ">=40": 8,
+   ">=60": 3,
+   "<20": 2
+  },
+  "synovial osteochondroma": {
+   "n": 29,
+   "trung_vi": 58.0,
+   ">=40": 25,
+   ">=60": 12,
+   "<20": 0
+  },
+  "giant cell tumor": {
+   "n": 22,
+   "trung_vi": 48.5,
+   ">=40": 12,
+   ">=60": 9,
+   "<20": 2
+  },
+  "simple bone cyst": {
+   "n": 88,
+   "trung_vi": 28.5,
+   ">=40": 38,
+   ">=60": 17,
+   "<20": 39
+  },
+  "osteochondroma": {
+   "n": 443,
+   "trung_vi": 41.0,
+   ">=40": 234,
+   ">=60": 76,
+   "<20": 132
+  },
+  "multiple osteochondromas": {
+   "n": 116,
+   "trung_vi": 12.0,
+   ">=40": 25,
+   ">=60": 1,
+   "<20": 86
+  },
+  "osteofibroma": {
+   "n": 15,
+   "trung_vi": 18.0,
+   ">=40": 3,
+   ">=60": 3,
+   "<20": 10
+  },
+  "other benign bone tumor": {
+   "n": 51,
+   "trung_vi": 32.0,
+   ">=40": 22,
+   ">=60": 10,
+   "<20": 14
+  }
+ }
+}

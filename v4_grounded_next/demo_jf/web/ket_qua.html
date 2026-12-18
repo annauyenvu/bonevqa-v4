@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoneVQA – Kết quả thử nghiệm theo kịch bản</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--surface2:#f3f3f3;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--muted-mark:#a3a3a3;--good:#0aac23;--crit:#dc3c3d;--good-text:#006c10;--accent:#257de0}
+[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--surface2:#222222;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--muted-mark:#6b6b6b;--good:#0aac23;--crit:#dc3c3d;--good-text:#53c556;--accent:#338ced}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--ring);background:var(--surface)}
+header h1{font-size:17px;margin:0}
+header .sub{font-size:12.5px;color:var(--ink2)}
+.spacer{flex:1}
+.btn{background:var(--surface);border:1px solid var(--ring);border-radius:7px;padding:5px 11px;font-size:13px}
+.btn:hover{background:var(--surface2)}
+.btn.on{border-color:var(--accent);color:var(--accent)}
+.layout{flex:1;display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+aside{border-right:1px solid var(--ring);background:var(--surface);overflow-y:auto;padding:10px 8px}
+aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:6px 10px 8px}
+aside ol{list-style:none;margin:0;padding:0}
+aside li button{display:flex;gap:9px;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:6px 10px;font-size:13.5px;color:var(--ink2)}
+aside li button:hover{background:var(--surface2)}
+aside li button.cur{background:var(--surface2);color:var(--ink);font-weight:600}
+aside li .n{flex:none;width:22px;font-variant-numeric:tabular-nums}
+.stage{display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.scene{padding:22px 30px 10px;max-width:1500px;width:100%;margin:0 auto;flex:1}
+.kicker{font-size:12.5px;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+.scene h2{font-size:28px;line-height:1.2;margin:4px 0 6px}
+.q{font-size:15.5px;color:var(--ink2);margin:0 0 16px}
+.q b{color:var(--ink);font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:22px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px 18px}
+.chart-title{font-size:14.5px;font-weight:600;margin:0 0 2px}
+.chart-sub{font-size:12.5px;color:var(--ink2);margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.legend i.line{width:16px;height:2px;border-radius:1px}
+svg text{font-family:inherit}
+.chart svg{display:block;width:100%;overflow:visible}
+.mark{transition:opacity .12s}
+.hit{fill:transparent;cursor:default}
+.hit:hover + .mark,.hit:focus + .mark{opacity:.75}
+.side h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin:0 0 6px}
+.side .take{font-size:16px;line-height:1.5;margin:0 0 14px}
+.side .take li{margin:0 0 6px}
+.side ul{padding-left:18px;margin:0}
+.say{border-left:3px solid var(--accent);padding:6px 12px;background:var(--surface2);border-radius:0 8px 8px 0;font-size:14px;line-height:1.55;margin:0 0 14px}
+.src{font-size:12px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--surface2);border-radius:10px;padding:10px 12px}
+.tile .l{font-size:12.5px;color:var(--ink2)}
+.tile .v{font-size:26px;font-weight:600;line-height:1.2}
+.tile .d{font-size:12px;color:var(--ink2)}
+.tablebtn{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+th,td{border-bottom:1px solid var(--grid);padding:5px 8px;text-align:left}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+th{color:var(--ink2);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:4px}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.findings .card h3{font-size:18px;margin:4px 0 8px}
+.findings .num{font-size:13px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.nav{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 30px;border-top:1px solid var(--ring);background:var(--surface)}
+.dots{display:flex;gap:5px;flex:1;justify-content:center}
+.dots i{width:22px;height:4px;border-radius:2px;background:var(--grid)}
+.dots i.on{background:var(--accent)}
+.prog{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;z-index:10;background:var(--surface);border:1px solid var(--ring);box-shadow:0 6px 20px rgba(0,0,0,.25);border-radius:8px;padding:7px 10px;font-size:12.5px;max-width:320px}
+#tip .tv{font-size:15px;font-weight:600}
+#tip .tl{color:var(--ink2)}
+#tip .row{display:flex;align-items:center;gap:7px}
+#tip .key{width:12px;height:2px;border-radius:1px;flex:none}
+[hidden]{display:none!important}
+body.present aside{display:none}
+body.present .layout{grid-template-columns:minmax(0,1fr)}
+body.present .scene{padding-top:28px}
+body.present .scene h2{font-size:34px}
+body.present .q{font-size:17px}
+body.present .side .take{font-size:17.5px}
+@media (max-width:1050px){.layout{grid-template-columns:1fr}aside{display:none}.cols{grid-template-columns:1fr}.findings{grid-template-columns:1fr}}
+@media (forced-colors:active){.mark{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>BoneVQA · Kết quả thử nghiệm</h1><div class="sub">Trình bày theo kịch bản: mỗi cảnh trả lời một câu hỏi, có biểu đồ, kết luận và lời dẫn</div></div>
+  <div class="spacer"></div>
+  <a class="btn" href="/" style="text-decoration:none">← Về demo</a>
+  <button class="btn" id="presentBtn" type="button">Chế độ trình chiếu</button>
+  <button class="btn" id="autoBtn" type="button">Tự chạy</button>
+  <button class="btn" id="mdBtn" type="button">Tải kịch bản (.md)</button>
+  <button class="btn" id="themeBtn" type="button">Giao diện sáng</button>
+</header>
+<div class="layout">
+  <aside><h2>Kịch bản</h2><ol id="outline"></ol></aside>
+  <div class="stage">
+    <section class="scene" id="scene" aria-live="polite"></section>
+    <div class="nav">
+      <button class="btn" id="prev" type="button">← Trước</button>
+      <div class="dots" id="dots"></div>
+      <span class="prog" id="prog"></span>
+      <button class="btn" id="next" type="button">Sau →</button>
+    </div>
+  </div>
+</div>
+<div id="tip" hidden></div>
+<script src="ket_qua_data.js"></script>
+<script>
+const K = window.KQ;
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const f3 = v => v.toFixed(3).replace('.', ',');
+const f2 = v => v.toFixed(2).replace('.', ',');
+const f1 = v => v.toFixed(1).replace('.', ',');
+const pc = v => f1(v) + '%';
+const pc2 = v => f2(v) + '%';
+const sg = v => (v >= 0 ? '+' : '−') + f3(Math.abs(v));
+const ciTxt = c => sg(c[0]) + ' [' + sg(c[1]) + '; ' + sg(c[2]) + ']';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const viNum = s => s.replace(/(\d)\.(\d)/g, '$1,$2');
+function h(tag, attrs, text) { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; }
+function s(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; }
+
+/* ---------- tooltip ---------- */
+const tip = $('tip');
+function bindTip(node, rows) {
+  node.setAttribute('tabindex', '0');
+  const show = ev => {
+    tip.replaceChildren();
+    rows.forEach(r => {
+      const d = h('div', { class: 'row' });
+      if (r.color) { const k = h('span', { class: 'key' }); k.style.background = r.color; d.append(k); }
+      const t = h('div'); t.append(h('div', { class: 'tv' }, r.value)); if (r.label) t.append(h('div', { class: 'tl' }, r.label));
+      d.append(t); tip.append(d);
+    });
+    tip.hidden = false;
+    const b = ev.clientX !== undefined && ev.type !== 'focus' ? { x: ev.clientX, y: ev.clientY } : (() => { const r = node.getBoundingClientRect(); return { x: r.right, y: r.top }; })();
+    const w = tip.offsetWidth, x = Math.min(window.innerWidth - w - 8, b.x + 14), y = Math.max(8, b.y - tip.offsetHeight - 10);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  node.addEventListener('pointermove', show); node.addEventListener('focus', show);
+  node.addEventListener('pointerleave', () => tip.hidden = true); node.addEventListener('blur', () => tip.hidden = true);
+}
+
+/* ---------- axis helpers ---------- */
+function xAxis(g, x, min, max, ticks, top, bottom, fmt) {
+  ticks.forEach(t => {
+    const px = x(t);
+    g.append(s('line', { x1: px, x2: px, y1: top, y2: bottom, stroke: css('--grid'), 'stroke-width': 1 }));
+    g.append(s('text', { x: px, y: bottom + 16, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink2') }, fmt(t)));
+  });
+}
+function refLine(g, x, v, top, bottom, label) {
+  const px = x(v);
+  g.append(s('line', { x1: px, x2: px, y1: top - 6, y2: bottom, stroke: css('--ink2'), 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+  g.append(s('text', { x: px, y: top - 10, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink2') }, label));
+}
+
+/* Horizontal bars from zero. rows: {label, value, emph, tip[], whisker} */
+function hbars(el, rows, o) {
+  const W = el.clientWidth || 700, LW = o.labelW || 250, RW = 64, rowH = 34, top = o.ref ? 26 : 8, H = top + rows.length * rowH + 26;
+  const x = v => LW + (v - (o.min || 0)) / (o.max - (o.min || 0)) * (W - LW - RW);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': o.aria });
+  const g = s('g'); svg.append(g);
+  xAxis(g, x, o.min || 0, o.max, o.ticks, top, top + rows.length * rowH, o.tick || o.fmt);
+  g.append(s('line', { x1: x(o.min || 0), x2: x(o.min || 0), y1: top, y2: top + rows.length * rowH, stroke: css('--axis'), 'stroke-width': 1 }));
+  rows.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2, col = r.color || (r.emph ? css('--s1') : css('--muted-mark'));
+    g.append(s('text', { x: LW - 10, y: cy + 4.5, 'text-anchor': 'end', 'font-size': 13.5, fill: css('--ink'), 'font-weight': r.emph ? 600 : 400 }, r.label));
+    const x0 = x(o.min || 0), x1 = x(r.value), bh = 20, rr = 4, len = Math.max(0, x1 - x0);
+    const hit = s('rect', { class: 'hit', x: x0, y: cy - rowH / 2, width: Math.max(len, 10) + RW, height: rowH });
+    const path = s('path', { class: 'mark', fill: col, d: `M${x0},${cy - bh / 2}h${Math.max(0, len - rr)}a${rr},${rr} 0 0 1 ${rr},${rr}v${bh - 2 * rr}a${rr},${rr} 0 0 1 ${-rr},${rr}h${-Math.max(0, len - rr)}z` });
+    g.append(hit, path);
+    let endX = x1;
+    if (r.whisker != null) {
+      const xw = x(r.whisker); endX = xw;
+      g.append(s('line', { x1: x1, x2: xw, y1: cy, y2: cy, stroke: css('--ink2'), 'stroke-width': 1.5 }));
+      g.append(s('line', { x1: xw, x2: xw, y1: cy - 6, y2: cy + 6, stroke: css('--ink2'), 'stroke-width': 1.5 }));
+    }
+    g.append(s('text', { x: endX + 7, y: cy + 4.5, 'font-size': 13, fill: css('--ink'), 'font-weight': r.emph ? 600 : 400 }, o.fmt(r.value)));
+    bindTip(hit, r.tip || [{ value: o.fmt(r.value), label: r.label, color: col }]);
+  });
+  if (o.ref) refLine(g, x, o.ref.v, top, top + rows.length * rowH, o.ref.label);
+  el.replaceChildren(svg);
+}
+
+/* Dot plot: rows × series on a shared axis (no zero baseline needed). rows: {label, values[], ci?[[lo,hi] per series], emph} */
+function dots(el, rows, series, o) {
+  const W = el.clientWidth || 700, LW = o.labelW || 250, RW = 28, rowH = o.rowH || 40, top = o.ref ? 26 : 10, H = top + rows.length * rowH + 26;
+  const x = v => LW + (v - o.min) / (o.max - o.min) * (W - LW - RW);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': o.aria }), g = s('g'); svg.append(g);
+  xAxis(g, x, o.min, o.max, o.ticks, top, top + rows.length * rowH, o.tick || o.fmt);
+  if (o.ref) refLine(g, x, o.ref.v, top, top + rows.length * rowH, o.ref.label);
+  rows.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    g.append(s('text', { x: LW - 10, y: cy + 4.5, 'text-anchor': 'end', 'font-size': 13.5, fill: css('--ink'), 'font-weight': r.emph ? 600 : 400 }, r.label));
+    const vals = r.values.filter(v => v != null);
+    if (series.length > 1 && vals.length > 1) g.append(s('line', { x1: x(Math.min(...vals)), x2: x(Math.max(...vals)), y1: cy, y2: cy, stroke: css('--axis'), 'stroke-width': 2 }));
+    r.values.forEach((v, j) => {
+      if (v == null) return;
+      const col = r.colors ? r.colors[j] : series[j].color;
+      if (r.ci && r.ci[j]) {
+        g.append(s('line', { x1: x(r.ci[j][0]), x2: x(r.ci[j][1]), y1: cy, y2: cy, stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round' }));
+      }
+      const hit = s('circle', { class: 'hit', cx: x(v), cy, r: 13 });
+      const dot = s('circle', { class: 'mark', cx: x(v), cy, r: r.emph ? 7 : 6, fill: col, stroke: css('--surface'), 'stroke-width': 2 });
+      g.append(hit, dot);
+      bindTip(hit, (r.tips && r.tips[j]) || [{ value: o.fmt(v), label: r.label + ' · ' + series[j].name, color: col }]);
+      if (o.labels && o.labels(r, j)) {
+        const right = o.labelSide ? o.labelSide(r, j) === 'r' : true;
+        g.append(s('text', { x: x(v) + (right ? 11 : -11), y: cy - 9, 'text-anchor': right ? 'start' : 'end', 'font-size': 12.5, fill: css('--ink') }, o.fmt(v)));
+      }
+    });
+  });
+  el.replaceChildren(svg);
+}
+
+/* Lines across ordered categories. series: {name, values, color, width, emph} */
+function lines(el, xs, series, o) {
+  const W = el.clientWidth || 700, L = 52, R = 120, top = 14, H = o.height || 340, B = H - 34;
+  const x = i => L + i * (W - L - R) / (xs.length - 1), y = v => B - (v - o.min) / (o.max - o.min) * (B - top);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': o.aria }), g = s('g'); svg.append(g);
+  o.ticks.forEach(t => { g.append(s('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: css('--grid') })); g.append(s('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink2') }, o.fmt(t))); });
+  xs.forEach((t, i) => g.append(s('text', { x: x(i), y: B + 20, 'text-anchor': 'middle', 'font-size': 13, fill: css('--ink'), 'font-weight': i === xs.length - 1 ? 600 : 400 }, t)));
+  series.forEach(se => {
+    g.append(s('polyline', { points: se.values.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: se.color, 'stroke-width': se.width || 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    se.values.forEach((v, i) => { if (se.emph || i === se.values.length - 1) g.append(s('circle', { cx: x(i), cy: y(v), r: se.emph ? 5 : 4, fill: se.color, stroke: css('--surface'), 'stroke-width': 2 })); });
+  });
+  // end labels with simple collision avoidance (leader lines)
+  const ends = series.map(se => ({ se, y: y(se.values[se.values.length - 1]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].ly = Math.max(ends[i].y, (ends[i - 1].ly ?? ends[i - 1].y) + 15);
+  ends[0].ly = ends[0].y;
+  ends.forEach(e => {
+    const xe = x(xs.length - 1);
+    if (Math.abs(e.ly - e.y) > 2) g.append(s('line', { x1: xe + 6, x2: xe + 16, y1: e.y, y2: e.ly, stroke: css('--axis') }));
+    g.append(s('text', { x: xe + 18, y: e.ly + 4, 'font-size': 12.5, fill: css('--ink'), 'font-weight': e.se.emph ? 600 : 400 }, e.se.name + ' ' + o.fmt(e.se.values[e.se.values.length - 1])));
+  });
+  // crosshair: one tooltip with every series at the hovered category
+  const cross = s('line', { y1: top, y2: B, stroke: css('--axis'), 'stroke-width': 1, visibility: 'hidden' }); g.append(cross);
+  xs.forEach((t, i) => {
+    const w = (W - L - R) / (xs.length - 1);
+    const hit = s('rect', { class: 'hit', x: x(i) - w / 2, y: top, width: w, height: B - top }); g.append(hit);
+    bindTip(hit, [{ value: t, label: '' }, ...series.map(se => ({ value: o.fmt(se.values[i]), label: se.name, color: se.color }))]);
+    hit.addEventListener('pointerenter', () => { cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible'); });
+    hit.addEventListener('pointerleave', () => cross.setAttribute('visibility', 'hidden'));
+  });
+  el.replaceChildren(svg);
+}
+
+function legend(items) {
+  const d = h('div', { class: 'legend' });
+  items.forEach(it => { const sp = h('span'); const i = h('i', { class: it.line ? 'line' : '' }); i.style.background = it.color; sp.append(i, document.createTextNode(it.name)); d.append(sp); });
+  return d;
+}
+function table(head, rows) {
+  const t = h('table'), tr = h('tr'); head.forEach(c => tr.append(h('th', {}, c))); t.append(tr);
+  rows.forEach(r => { const x = h('tr'); r.forEach(c => x.append(h('td', {}, c))); t.append(x); });
+  return t;
+}
+function tiles(list) {
+  const d = h('div', { class: 'tiles' });
+  list.forEach(t => { const c = h('div', { class: 'tile' }); c.append(h('div', { class: 'l' }, t.l), h('div', { class: 'v' }, t.v)); if (t.d) c.append(h('div', { class: 'd' }, t.d)); d.append(c); });
+  return d;
+}
+
+/* ---------- the script: one scene per research question ---------- */
+const L = K.ladder, A = K.arch, S = K.sota, E = K.external, B = K.btxrd, R = K.reliab;
+const jfArch = A.find(r => r.jf).auprc, fusion = A.find(r => r.label.startsWith('Base + 4'));
+const extJF = E.rows.find(r => r.jf).auroc, extBase = E.rows.find(r => r.label.startsWith('Base (')).auroc, extDet = E.detector.split(' / ').map(Number), extTrust = E.trust.split(' / ');
+const ans = R.answered.split('; '), npv = R.npv.split('; '), eceRaw = R.ece[0].split(' / '), ecePlatt = R.ece[1].split(' / '), aurc = R.aurc.split(' / ');
+const famAll = K.families.find(r => r.label === 'Tất cả câu hỏi');
+
+const SCENES = [
+ { title: 'Mở đầu: kịch bản trình bày kết quả', q: 'Hệ thống JF được kiểm chứng ra sao, và người xem cần nhìn vào đâu?',
+   say: 'Phần này trình bày kết quả thử nghiệm của hệ thống JF theo kịch bản gồm mười hai cảnh tiếp theo. Mỗi cảnh trả lời một câu hỏi: đầu tiên là vấn đề rò rỉ dữ liệu, sau đó là vai trò của detector, kết quả trên năm fold, so sánh với các phương pháp khác, kiểm tra ngoại, u xương, lớp tin cậy và tốc độ của demo.',
+   take: ['Đầu vào khi chạy thật chỉ gồm ảnh và câu hỏi; mọi chú thích chỉ dùng khi huấn luyện và đánh giá.', 'FracAtlas chia 5 fold theo nhóm thành phần, không rò rỉ giữa train và test.', 'Kiểm tra ngoại trên GRAZPEDWRI-DX được khoá giao thức trước khi chạy.'],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'Thiết lập đánh giá'));
+     el.append(tiles([{ l: 'Ảnh test FracAtlas (5 fold)', v: '4.013', d: 'mỗi ảnh là ảnh test đúng một lần' }, { l: 'Cặp hỏi–đáp FracAtlas test', v: famAll.n.toLocaleString('vi-VN'), d: '13 nhóm câu hỏi' },
+       { l: 'Ảnh ngoại kiểm GRAZPEDWRI-DX', v: '2.000', d: 'cổ tay trẻ em, giao thức khoá trước' }, { l: 'U xương BTXRD', v: '9 loại', d: 'test nội bộ và hai trung tâm khác' }]));
+     const ol = h('ol'); ol.style.margin = '16px 0 0'; ol.style.paddingLeft = '20px';
+     SCENES.slice(1).forEach((sc, i) => ol.append(h('li', {}, sc.title)));
+     el.append(h('div', { class: 'chart-sub' }, '')); el.append(ol);
+   }, src: 'Mục III-C, III-K của bài báo; Chương 4 luận văn.' },
+
+ { title: 'Rò rỉ: con số 96,75% không đứng vững', q: 'Độ chính xác cao của pipeline cũ đến từ ảnh hay từ thông tin lấy từ nhãn?',
+   say: `Pipeline cũ đạt ${pc2(K.leak.acc[0].value)} nhưng dùng đa giác gãy, tên vùng và hộp của bác sĩ ngay lúc suy luận. Bỏ các đầu vào này, độ chính xác còn ${pc2(K.leak.acc[1].value)}. Chỉ với hình học của vùng chú thích, không cần nhìn điểm ảnh nào, một bộ phân loại đơn giản trả lời đúng ${pc2(K.leak.pixel_free[1].value)} câu hỏi gãy xương. Vì vậy, hệ thống mới khoá chặt đầu vào: chỉ ảnh và câu hỏi.`,
+   take: [`Bỏ đầu vào lấy từ nhãn: ${pc2(K.leak.acc[0].value)} → ${pc2(K.leak.acc[1].value)}.`, `Không cần pixel, chỉ hình học vùng chú thích: ${pc2(K.leak.pixel_free[1].value)} câu gãy đúng — vùng chú thích là nhãn trá hình.`, 'Từ đây mọi thí nghiệm dùng hợp đồng đầu vào: ảnh + câu hỏi.'],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'Độ chính xác tổng thể của pipeline cũ (%)'));
+     el.append(h('div', { class: 'chart-sub' }, 'Cùng tập kiểm tra lịch sử; thanh xanh: con số từng được báo cáo'));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     hbars(c, K.leak.acc.map((r, i) => ({ label: r.label, value: r.value, emph: i === 0 })), { max: 100, ticks: [0, 25, 50, 75, 100], fmt: pc2, tick: v => v + '%', labelW: 300, aria: 'Độ chính xác pipeline cũ' });
+     { const _e = h('div', { class: 'chart-title' }, 'Không nhìn ảnh vẫn trả lời được câu gãy xương (%)'); _e.style.marginTop = '14px'; el.append(_e); }
+     const c2 = h('div', { class: 'chart' }); el.append(c2);
+     hbars(c2, K.leak.pixel_free.map((r, i) => ({ label: r.label, value: r.value, emph: i === 1 })), { max: 100, ticks: [0, 25, 50, 75, 100], fmt: pc2, tick: v => v + '%', labelW: 300, aria: 'Bộ phân loại không dùng pixel' });
+   }, table: () => table(['Điều kiện', 'Giá trị'], [...K.leak.acc.map(r => [r.label, pc2(r.value)]), ...K.leak.pixel_free.map(r => ['Không pixel: ' + r.label, pc2(r.value)]), ...K.leak.v4_ap.map(r => [r.label + ' (AP)', f3(r.value)])]),
+   src: 'Bảng Leakage audit (IV-B) của bài báo.' },
+
+ { title: 'Detector: YOLOv8 định vị tốt hơn Faster R-CNN', q: 'Đổi sang YOLOv8 có cho hộp gãy xương tốt hơn không?',
+   say: `Trên fold 0, ở cùng mức báo động giả, YOLOv8 gần như tăng gấp đôi Box AP50 so với Faster R-CNN của V4, từ ${f3(K.det[0].ap50)} lên ${f3(K.det[3].ap50)}. Detector kết hợp Y2, huấn luyện trên cả FracAtlas và BTXRD, còn phân biệt ảnh có gãy tốt nhất, với Image AP ${f3(K.det[3].image_ap)}.`,
+   take: [`Box AP50: ${f3(K.det[0].ap50)} (V4) → ${f3(K.det[3].ap50)} (Y2).`, `Top-3 recall tăng khoảng 0,2.`, `Y2 tách được gãy xương và u xương thành hai lớp.`],
+   chart(el) {
+     const ser = [{ name: 'Box AP50', color: css('--s1') }, { name: 'Top-3 recall (IoU ≥ 0,5)', color: css('--s2') }, { name: 'Image AP', color: css('--s3') }];
+     el.append(h('div', { class: 'chart-title' }, 'Chất lượng detector gãy xương, fold 0 test (803 ảnh, 143 ảnh gãy)'));
+     el.append(legend(ser));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     dots(c, K.det.map((r, i) => ({ label: r.label, values: [r.ap50, r.recall3, r.image_ap], emph: i === 3 })), ser, { min: 0.2, max: 0.9, ticks: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], fmt: f3, tick: f1, labelW: 270, rowH: 46, labels: (r, j) => j === 0, labelSide: () => 'l', aria: 'Chất lượng detector' });
+   }, table: () => table(['Detector', 'Box AP50', 'Top-3 recall', 'Image AP', 'Image AUROC'], K.det.map(r => [r.label, f3(r.ap50), f3(r.recall3), f3(r.image_ap), f3(r.auroc)])),
+   src: 'Bảng Fracture detectors (IV-C), ngưỡng báo động giả 28,4%.' },
+
+ { title: 'Detector tốt hơn ≠ VQA tốt hơn', q: 'Chỉ thay detector tốt hơn lúc suy luận có làm câu trả lời tốt hơn không?',
+   say: `Thay detector mà không huấn luyện lại thì AUPRC gần như không đổi: chênh lệch chỉ ${ciTxt(K.factorial.swap_y2)}. Lợi ích chỉ xuất hiện khi mô hình được huấn luyện lại trên các proposal cross-fitted của chính detector đó; tương tác detector nhân chế độ huấn luyện là ${ciTxt(K.factorial.interaction_y2)}. Nói cách khác, quan trọng là chế độ định vị, không chỉ chất lượng hộp.`,
+   take: [`Thay detector, không huấn luyện lại: ${ciTxt(K.factorial.swap_y2)}.`, `Tương tác (Y2, cross-fitted): ${ciTxt(K.factorial.interaction_y2)} AUPRC.`, 'Mô hình phải học cùng phân phối hộp mà nó sẽ thấy khi chạy thật.'],
+   chart(el) {
+     const ser = K.factorial.series.map((n, i) => ({ name: n, color: css(['--s2', '--s3', '--s1'][i]) }));
+     el.append(h('div', { class: 'chart-title' }, 'AUPRC câu hỏi gãy xương, fold 0 test'));
+     el.append(legend(ser));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     dots(c, K.factorial.groups.map((g, i) => ({ label: g.label, values: g.values, emph: i === 2 })), ser, { min: 0.70, max: 0.84, ticks: [0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84], fmt: f3, tick: f2, rowH: 54, labelW: 200, labels: (r, j) => r.emph && j > 0, aria: 'Thực nghiệm giai thừa detector và chế độ huấn luyện' });
+   }, table: () => table(['Detector', ...K.factorial.series], K.factorial.groups.map(g => [g.label, ...g.values.map(f3)])),
+   src: 'Bảng Detector × training-regime factorial (IV-D).' },
+
+ { title: 'Năm fold: JF cao nhất ở cả 5/5 fold', q: 'Cấu hình cuối JF có vượt V4 một cách ổn định không?',
+   say: `Trên cả năm fold, JF là cấu hình cao nhất, với AUPRC trung bình ${f3(L.mean[4])} so với ${f3(L.mean[0])} của V4. Khoảng tin cậy 95% của chênh lệch JF trừ V4 nằm trên 0 ở cả năm fold. Bước quyết định là mức vận hành của detector: chỉ riêng bước này đã thêm trung bình ${sg(L.mean_jf_yxfj)}. Bỏ 99 ảnh có dụng cụ kim loại, thứ tự vẫn giữ nguyên.`,
+   take: [`AUPRC trung bình: V4 ${f3(L.mean[0])} → JF ${f3(L.mean[4])}.`, `JF − V4 > 0 có ý nghĩa ở 5/5 fold (từ ${sg(Math.min(...L.folds.map(f => f.jf_v4[0])))} đến ${sg(Math.max(...L.folds.map(f => f.jf_v4[0])))}).`, `Bỏ ảnh có dụng cụ kim loại: ${f3(L.mean_nohw[0])} → ${f3(L.mean_nohw[4])}, thứ tự không đổi.`],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'AUPRC câu hỏi gãy xương trên test, theo bậc cấu hình'));
+     el.append(h('div', { class: 'chart-sub' }, 'V4 → cross-fitting → YOLOv8 → thêm câu hỏi u xương → mức vận hành của detector (JF)'));
+     el.append(legend([{ name: 'Trung bình 5 fold', color: css('--s1'), line: true }, { name: 'Từng fold', color: css('--muted-mark'), line: true }]));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     lines(c, L.arms, [...L.folds.map(f => ({ name: f.label, values: f.values, color: css('--muted-mark'), width: 1.5 })), { name: 'Trung bình', values: L.mean, color: css('--s1'), width: 3, emph: true }],
+       { min: 0.68, max: 0.88, ticks: [0.70, 0.75, 0.80, 0.85], fmt: f3, height: 360, aria: 'Bậc cấu hình theo fold' });
+   }, table: () => table(['Fold', ...L.arms, 'JF − V4 [KTC 95%]'], [...L.folds.map(f => [f.label, ...f.values.map(f3), ciTxt(f.jf_v4)]), ['Trung bình', ...L.mean.map(f3), sg(L.mean_jf_v4)], ['Trung bình, bỏ ảnh có dụng cụ', ...L.mean_nohw.map(f3), ''], ['AUROC trung bình', ...L.mean_auroc.map(f3), '']]),
+   src: 'Bảng Fracture AUPRC on test by fold (IV-F), seed 42.' },
+
+ { title: 'So sánh trên cùng 4.013 ảnh', q: 'JF đứng ở đâu so với các bộ phân loại ảnh và các kiểu gợi ý khác?',
+   say: `Trên cùng 4.013 ảnh test và cùng các fold, JF đạt AP gộp ${f3(S.find(r => r.jf).ap)}. Mạnh nhất trong nhóm chỉ dùng ảnh là MobileNetV3 với ${f3(S[1].ap)}. Các bản điều chỉnh theo nguyên lý FAVP, LaPA và Lens trong cùng khung không vượt được mô hình Base. Lưu ý: đây là bản điều chỉnh trong khung của luận văn, không phải hệ thống gốc của các tác giả.`,
+   take: [`JF: AP gộp ${f3(S.find(r => r.jf).ap)}, AUROC ${f3(S.find(r => r.jf).auroc)}.`, 'Mọi chênh lệch so với JF có khoảng tin cậy nằm trên 0.', 'FAVP/LaPA/Lens ở đây là bản điều chỉnh, không xếp hạng hệ thống gốc.'],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'AP gộp, câu hỏi gãy xương chuẩn, 5 fold FracAtlas'));
+     el.append(h('div', { class: 'chart-sub' }, 'Thanh xanh: hệ thống cuối JF; thanh xám: phương pháp so sánh'));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     const rows = [...S].sort((a, b) => a.ap - b.ap).map(r => ({ label: r.label, value: r.ap, emph: r.jf,
+       tip: [{ value: f3(r.ap), label: r.label + ' · AP gộp', color: r.jf ? css('--s1') : css('--muted-mark') }, { value: 'AUROC ' + f3(r.auroc) + ' · Sens ' + f3(r.sens) + ' · Spec ' + f3(r.spec), label: '' }, ...(r.diff ? [{ value: ciTxt(r.diff), label: 'JF − phương pháp (AP gộp)' }] : [])] }));
+     hbars(c, rows, { max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: f3, tick: f1, labelW: 260, aria: 'So sánh phương pháp' });
+   }, table: () => table(['Phương pháp', 'AP gộp', 'AUROC', 'Sens.', 'Spec.', 'JF − phương pháp'], S.map(r => [r.label, f3(r.ap), f3(r.auroc), f3(r.sens), f3(r.spec), r.diff ? ciTxt(r.diff) : '—'])),
+   src: 'Bảng Same-image comparison (IV-H).' },
+
+ { title: 'Lợi ích đến từ đâu? Từ tín hiệu của detector', q: 'Kiến trúc gợi ý vùng có cần thiết, hay chỉ cần vài con số từ detector?',
+   say: `Đây là kết quả quan trọng nhất để diễn giải đúng hệ thống. Ghép mô hình Base không dùng vùng với bốn thống kê của detector bằng một hồi quy logistic cho AUPRC ${f3(fusion.auprc)}, ngang hoặc cao hơn JF với ${f3(jfArch)}. Trên các ảnh gãy mà detector không đưa ra hộp nào, JF chỉ phát hiện ${pc(K.nobox_sens[1].value * 100)}, thấp hơn Base với ${pc(K.nobox_sens[0].value * 100)}. Vậy gợi ý vùng là kênh truyền bằng chứng của detector, chưa phải bằng chứng mô hình nhìn đúng vị trí tổn thương.`,
+   take: [`Base + 4 thống kê detector: ${f3(fusion.auprc)} ≥ JF ${f3(jfArch)} (${ciTxt(fusion.diff)}).`, `Ảnh gãy không có hộp: JF phát hiện ${pc(K.nobox_sens[1].value * 100)}, Base ${pc(K.nobox_sens[0].value * 100)}.`, 'Không nên diễn giải lợi ích là "định vị tổn thương".'],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'AUPRC trung bình 5 fold: JF so với các mô hình dùng tín hiệu detector'));
+     el.append(h('div', { class: 'chart-sub' }, 'Đường đứt: mức của JF. Chấm xanh: JF.'));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     dots(c, A.map(r => ({ label: r.label, values: [r.auprc], emph: r.jf, colors: [r.jf ? css('--s1') : css('--muted-mark')],
+       tips: [[{ value: f3(r.auprc), label: r.label, color: r.jf ? css('--s1') : css('--muted-mark') }, ...(r.diff ? [{ value: ciTxt(r.diff), label: 'JF − mô hình' }] : [])]] })),
+       [{ name: 'AUPRC', color: css('--s1') }], { min: 0.70, max: 0.88, ticks: [0.70, 0.74, 0.78, 0.82, 0.86], fmt: f3, tick: f2, rowH: 36, labelW: 250, labels: () => true, ref: { v: jfArch, label: 'JF ' + f3(jfArch) }, aria: 'JF so với detector' });
+     el.append(tiles(K.nobox_sens.map(r => ({ l: 'Ảnh gãy không có hộp — độ nhạy ' + r.label, v: pc(r.value * 100) }))));
+   }, table: () => table(['Mô hình', 'AUPRC', 'JF − mô hình [KTC 95%]'], A.map(r => [r.label, f3(r.auprc), r.diff ? ciTxt(r.diff) : '—'])),
+   src: 'Bảng The final system against its own detector (IV-G), Bảng Missed fractures (IV-M).' },
+
+ { title: 'Kiểm tra ngoại: cổ tay trẻ em', q: 'Giữ nguyên mô hình, hệ thống có chuyển sang dữ liệu khác được không?',
+   say: `Trên 2.000 ảnh cổ tay trẻ em GRAZPEDWRI-DX, với giao thức khoá trước, AUROC của JF giảm từ ${f3(E.internal_auroc)} xuống ${f3(extJF)}, ngang mô hình Base không dùng vùng (${f3(extBase)}). Nguyên nhân là detector gần như không bắn trên gãy xương ở dữ liệu này: chỉ ${pc(extDet[2] * 100)} ảnh gãy có hộp. Lớp tin cậy cũng mất độ tin cậy: giá trị dự báo âm của câu trả lời "không" chỉ còn ${viNum(extTrust[2])}.`,
+   take: [`AUROC: ${f3(E.internal_auroc)} (nội bộ) → ${f3(extJF)} (ngoại kiểm), ngang Base ${f3(extBase)}.`, `Detector chạm gãy ở ${pc(extDet[2] * 100)} ảnh gãy.`, `Lớp tin cậy: trả lời ${extTrust[0].replace('.', ',')}, NPV của "không" ${viNum(extTrust[2])}.`, `MURA (ảnh bình thường): độ đặc hiệu ${viNum(E.mura_spec)}.`],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'AUROC phát hiện gãy trên 2.000 ảnh GRAZPEDWRI-DX (trung bình 5 checkpoint)'));
+     el.append(h('div', { class: 'chart-sub' }, 'Đường đứt: AUROC của JF trên FracAtlas test (nội bộ)'));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     dots(c, E.rows.map(r => ({ label: r.label, values: [r.auroc], emph: r.jf, colors: [r.jf ? css('--s1') : css('--muted-mark')] })), [{ name: 'AUROC', color: css('--s1') }],
+       { min: 0.5, max: 1.0, ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0], fmt: f3, tick: f1, rowH: 38, labelW: 250, labels: () => true, ref: { v: E.internal_auroc, label: 'JF nội bộ ' + f3(E.internal_auroc) }, aria: 'Kiểm tra ngoại' });
+     el.append(tiles([{ l: 'Ảnh gãy có hộp của detector', v: pc(extDet[2] * 100), d: 'ngưỡng riêng của detector' }, { l: 'Lớp tin cậy trả lời', v: extTrust[0].replace('.', ','), d: 'nội bộ ≈ 80%' }, { l: 'NPV của câu trả lời "không"', v: viNum(extTrust[2]), d: 'nội bộ ' + viNum(npv[0]) }]));
+   }, table: () => table(['Mô hình', 'AUROC ngoại kiểm'], E.rows.map(r => [r.label, f3(r.auroc)])),
+   src: 'Bảng External evaluation (IV-I), Bảng MURA check.' },
+
+ { title: 'U xương (thăm dò): phát hiện tốt, gọi tên còn yếu', q: 'Hệ thống trả lời các câu hỏi về u xương trên BTXRD tốt đến đâu?',
+   say: `Với u xương, JF phát hiện có u tốt, AUROC ${f3(B.internal[0])} trên test nội bộ và ${f3(B.external[0])} ở hai trung tâm khác. Phân biệt lành hay ác giảm mạnh khi đổi trung tâm, từ ${f3(B.internal[1])} xuống ${f3(B.external[1])}. Chẩn đoán chín loại chỉ đúng ${pc(B.internal[2] * 100)}, và độ chính xác cân bằng chỉ ${f3(B.balanced[0])}, vì mô hình gần như chỉ gọi ba loại thường gặp nhất. Phần này là thăm dò, chưa đủ để dùng ngoài trung tâm huấn luyện.`,
+   take: [`Có u: AUROC ${f3(B.internal[0])} / ${f3(B.external[0])}.`, `Lành/ác: ${f3(B.internal[1])} → ${f3(B.external[1])} khi đổi trung tâm.`, `Chẩn đoán 9 loại: ${f3(B.internal[2])} (đa số: ${f3(B.majority[0])}); cân bằng ${f3(B.balanced[0])}.`],
+   chart(el) {
+     const ser = [{ name: 'Test nội bộ (trung tâm 1)', color: css('--s1') }, { name: 'Trung tâm khác (2, 3)', color: css('--s2') }];
+     el.append(h('div', { class: 'chart-title' }, 'JF trên câu hỏi u xương, trung bình 5 fold'));
+     el.append(legend(ser));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     dots(c, B.metrics.map((m, i) => ({ label: m, values: [B.internal[i], B.external[i]] })), ser,
+       { min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: f3, tick: f1, rowH: 56, labelW: 230, labels: () => true, labelSide: (r, j) => (j === 0 ? 'r' : 'l'), aria: 'Câu hỏi u xương' });
+     el.append(tiles([{ l: 'Chẩn đoán: lớp đa số', v: f3(B.majority[0]), d: 'nội bộ; ngoại ' + f3(B.majority[1]) }, { l: 'Chẩn đoán: độ chính xác cân bằng', v: f3(B.balanced[0]), d: 'ngoại ' + f3(B.balanced[1]) + '; lớp đa số 0,111' }]));
+   }, table: () => table(['Chỉ số', 'Test nội bộ', 'Trung tâm khác'], B.metrics.map((m, i) => [m, f3(B.internal[i]), f3(B.external[i])]).concat([['Chẩn đoán, lớp đa số', f3(B.majority[0]), f3(B.majority[1])], ['Chẩn đoán, độ chính xác cân bằng', f3(B.balanced[0]), f3(B.balanced[1])]])),
+   src: 'Bảng Bone-tumor questions (IV-K).' },
+
+ { title: 'Lớp tin cậy: biết khi nào chuyển bác sĩ', q: 'Có thể chỉ trả lời khi đủ chắc, và chuyển phần còn lại cho bác sĩ không?',
+   say: `Lớp tin cậy kết hợp xác suất của mô hình với điểm hộp cao nhất của detector. Ở điểm vận hành 80%, hệ thống trả lời ${ans[0].replace('.', ',')} câu hỏi gãy xương với độ chính xác ${viNum(ans[1])}, phần còn lại chuyển bác sĩ đọc. Tuy vậy, ${npv[1].replace(' / ', ' trên ')} ca gãy vẫn bị trả lời "không": câu trả lời âm khi không có hộp không được dùng để loại trừ gãy xương.`,
+   take: [`Trả lời ${ans[0].replace('.', ',')} câu hỏi, độ chính xác ${viNum(ans[1])}.`, `AURC: ${viNum(aurc[0])} → ${viNum(aurc[2])} khi thêm điểm detector.`, `ECE: ${viNum(eceRaw[0])} → ${viNum(ecePlatt[0])} sau Platt scaling.`, `${npv[1].replace(' / ', '/')} ca gãy vẫn bị trả lời "không".`],
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'Độ tin cậy của JF trên FracAtlas test, 5 fold'));
+     el.append(tiles([{ l: 'Tỉ lệ câu được trả lời', v: ans[0].replace('.', ','), d: 'điểm vận hành 80%' }, { l: 'Độ chính xác trên câu được trả lời', v: viNum(ans[1]) },
+       { l: 'NPV của câu trả lời "không"', v: viNum(npv[0]) }, { l: 'Ca gãy bị trả lời "không"', v: npv[1].replace(' / ', '/'), d: 'đều là ảnh không có hộp' }]));
+     { const _e = h('div', { class: 'chart-title' }, 'Diện tích dưới đường rủi ro–độ phủ (AURC, thấp hơn là tốt hơn)'); _e.style.marginTop = '16px'; el.append(_e); }
+     const c = h('div', { class: 'chart' }); el.append(c);
+     hbars(c, [{ label: 'Chỉ biên độ đầu ra', value: +aurc[0] }, { label: 'Lớp tin cậy, không điểm detector', value: +aurc[1] }, { label: 'Lớp tin cậy + điểm detector', value: +aurc[2], emph: true }],
+       { max: 0.04, ticks: [0, 0.01, 0.02, 0.03, 0.04], fmt: f3, tick: f2, labelW: 260, aria: 'AURC' });
+   }, table: () => table(['Chỉ số', 'Giá trị'], [['Trả lời ở điểm 80%; độ chính xác', viNum(R.answered)], ['NPV "không"; ca gãy bị trả lời "không"', viNum(R.npv)], ['ECE / Brier, thô', viNum(R.ece[0])], ['ECE / Brier, Platt', viNum(R.ece[1])], ['AURC (biên độ / tin cậy / + detector)', viNum(R.aurc)], ['JF + dự phòng Base: độ nhạy, độ đặc hiệu', viNum(R.fallback)]]),
+   src: 'Bảng Missed fractures, fallbacks and reliability (IV-M).' },
+
+ { title: 'Theo nhóm câu hỏi: tăng ở câu "có gãy không"', q: 'JF cải thiện những loại câu hỏi nào so với V4?',
+   say: `Trên ${famAll.n.toLocaleString('vi-VN')} cặp hỏi đáp, độ chính xác tổng tăng từ ${f3(famAll.v4)} lên ${f3(famAll.jf)}. Phần tăng nằm ở các câu phụ thuộc việc có gãy hay không: câu chuẩn, số ổ gãy, bất thường và mô tả. Các câu hỏi vị trí gãy gần như không đổi. Điều này khớp với kết luận trước: tín hiệu detector giúp biết có gãy, chưa giúp chỉ ra gãy ở đâu.`,
+   take: [`Tổng: ${f3(famAll.v4)} → ${f3(famAll.jf)} (${ciTxt(famAll.diff)}).`, 'Tăng: câu chuẩn, số ổ gãy, bất thường, mô tả.', 'Không đổi: vị trí gãy, vùng có gãy.'],
+   chart(el) {
+     const ser = [{ name: 'V4', color: css('--muted-mark') }, { name: 'JF', color: css('--s1') }];
+     el.append(h('div', { class: 'chart-title' }, 'Độ chính xác khớp chính xác theo nhóm câu hỏi, FracAtlas test'));
+     el.append(legend(ser));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     dots(c, K.families.map(r => ({ label: r.label, values: [r.v4, r.jf], emph: r.label === 'Tất cả câu hỏi',
+       tips: [[{ value: f3(r.v4), label: r.label + ' · V4', color: css('--muted-mark') }], [{ value: f3(r.jf), label: r.label + ' · JF (' + r.n.toLocaleString('vi-VN') + ' cặp)', color: css('--s1') }, { value: ciTxt(r.diff), label: 'JF − V4' }]] })), ser,
+       { min: 0.45, max: 1.0, ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0], fmt: f3, tick: f1, rowH: 30, labelW: 230, aria: 'Theo nhóm câu hỏi' });
+   }, table: () => table(['Nhóm câu hỏi', 'Số cặp', 'V4', 'JF', 'JF − V4 [KTC 95%]'], K.families.map(r => [r.label, r.n.toLocaleString('vi-VN'), f3(r.v4), f3(r.jf), ciTxt(r.diff)])),
+   src: 'Bảng Exact-match accuracy by question family (IV-J).' },
+
+ { title: 'Demo chạy trên CPU: 1–2 giây mỗi câu', q: 'Hệ thống có đủ nhanh để dùng tương tác trên máy tính thường không?',
+   say: `Demo chạy trọn trên CPU của máy cá nhân (${K.latency.device.replace(/^cpu \((.*)\)$/, '$1')}). Trung vị thời gian trả lời là khoảng ${f1(K.latency.rows[2].p50)} giây cho câu hỏi gãy xương và ${f1(K.latency.rows[4].p50)} giây cho câu chẩn đoán chín loại, vì phải chấm điểm từng ứng viên. Phân vị 95 đều dưới 3 giây.`,
+   take: K.latency.rows.map(r => `${r.label}: trung vị ${f2(r.p50)} s, P95 ${f2(r.p95)} s.`),
+   chart(el) {
+     el.append(h('div', { class: 'chart-title' }, 'Thời gian phản hồi của API demo (giây)'));
+     el.append(h('div', { class: 'chart-sub' }, `Thanh: trung vị; vạch: phân vị 95. ${K.latency.images} ảnh × ${K.latency.repeats} lần, ${K.latency.device}, đo ${K.latency.time}`));
+     const c = h('div', { class: 'chart' }); el.append(c);
+     hbars(c, K.latency.rows.map(r => ({ label: r.label, value: r.p50, whisker: r.p95, emph: true, tip: [{ value: f2(r.p50) + ' s', label: r.label + ' · trung vị', color: css('--s1') }, { value: f2(r.p95) + ' s', label: 'phân vị 95' }] })),
+       { max: 3.5, ticks: [0, 1, 2, 3], fmt: v => f2(v) + ' s', tick: v => v + ' s', labelW: 210, aria: 'Thời gian phản hồi' });
+   }, table: () => table(['Loại yêu cầu', 'Trung vị (s)', 'P95 (s)'], K.latency.rows.map(r => [r.label, f2(r.p50), f2(r.p95)])),
+   src: 'demo_jf/benchmark.json (Mục 4.17 luận văn).' },
+
+ { title: 'Tổng kết: ba phát hiện', q: 'Người xem cần mang về điều gì?',
+   say: 'Tóm lại có ba điều. Một: con số cao trước đây đến từ rò rỉ, nên hệ thống mới chỉ dùng ảnh và câu hỏi. Hai: detector tốt hơn chỉ giúp khi mô hình được huấn luyện lại trên proposal cross-fitted và dùng đúng mức vận hành; JF vượt V4 ở cả năm fold. Ba: lợi ích đến từ tín hiệu của detector, và mất đi khi detector không hoạt động trên dữ liệu ngoài, nên luôn cần so với đường cơ sở detector và kiểm tra ngoại.',
+   take: [],
+   chart(el) {
+     const d = h('div', { class: 'findings' });
+     [['Phát hiện 1', 'Rò rỉ', `${pc2(K.leak.acc[0].value)} phụ thuộc đầu vào lấy từ nhãn; bỏ đi còn ${pc2(K.leak.acc[1].value)}. Hợp đồng đầu vào: chỉ ảnh + câu hỏi.`],
+      ['Phát hiện 2', 'Chế độ định vị', `Cross-fitting + mức vận hành của detector: AUPRC ${f3(L.mean[0])} → ${f3(L.mean[4])}, JF vượt V4 ở 5/5 fold.`],
+      ['Phát hiện 3', 'Tín hiệu detector', `Base + thống kê detector đạt ${f3(fusion.auprc)}; ngoại kiểm detector im lặng thì JF ≈ Base (${f3(extJF)} so với ${f3(extBase)}).`]].forEach(([n, t, b]) => {
+       const c = h('div', { class: 'card' }); c.append(h('div', { class: 'num' }, n), h('h3', {}, t), h('p', {}, b)); d.append(c);
+     });
+     el.append(d);
+     { const _e = h('p', { class: 'chart-sub' }, 'Giới hạn: một seed cho phần lớn thí nghiệm; u xương là thăm dò; chưa kiểm định lâm sàng; câu hỏi là mẫu sinh tự động.'); _e.style.marginTop = '14px'; el.append(_e); }
+   }, src: 'Mục V (Discussion) và VI (Conclusion) của bài báo; Kết luận luận văn.' },
+];
+window.SCENES = SCENES;
+function scenesMarkdown() {
+  return `# Kịch bản trình bày kết quả thử nghiệm BoneVQA (JF)\n\nMỗi cảnh: câu hỏi, biểu đồ, kết luận trên màn hình và lời dẫn để đọc. Số liệu lấy tự động từ bảng của bài báo (${K.source}) và demo_jf/benchmark.json.\n\n` +
+    SCENES.map((s, i) => `## Cảnh ${i + 1}/${SCENES.length} · ${s.title}\n\n**Câu hỏi:** ${s.q}\n\n` + (s.take.length ? `**Kết luận trên màn hình**\n\n${s.take.map(t => '- ' + t).join('\n')}\n\n` : '') + `**Lời dẫn**\n\n> ${s.say}\n\n*Nguồn:* ${s.src}\n`).join('\n');
+}
+
+/* ---------- player ---------- */
+let cur = 0, auto = null;
+function render() {
+  const sc = SCENES[cur], root = $('scene');
+  root.replaceChildren();
+  root.append(h('div', { class: 'kicker' }, `Cảnh ${cur + 1}/${SCENES.length}`), h('h2', {}, sc.title));
+  const q = h('p', { class: 'q' }); q.append(h('b', {}, 'Câu hỏi: '), document.createTextNode(sc.q)); root.append(q);
+  const cols = h('div', { class: 'cols' }); const card = h('div', { class: 'card' }); const side = h('div', { class: 'card side' });
+  cols.append(card, side); root.append(cols);
+  if (cur === SCENES.length - 1) { cols.style.gridTemplateColumns = '1fr'; side.hidden = true; }
+  requestAnimationFrame(() => {
+    sc.chart(card);
+    if (sc.table) {
+      const b = h('button', { class: 'btn tablebtn', type: 'button' }, 'Hiện bảng số liệu'); let tb = null;
+      b.onclick = () => { if (tb) { tb.remove(); tb = null; b.textContent = 'Hiện bảng số liệu'; } else { tb = sc.table(); card.append(tb); b.textContent = 'Ẩn bảng số liệu'; } };
+      card.append(b);
+    }
+  });
+  if (sc.take.length) { side.append(h('h3', {}, 'Kết luận')); const ul = h('ul', { class: 'take' }); sc.take.forEach(t => ul.append(h('li', {}, t))); side.append(ul); }
+  side.append(h('h3', {}, 'Lời dẫn (kịch bản)'), h('p', { class: 'say' }, sc.say), h('div', { class: 'src' }, 'Nguồn: ' + sc.src));
+  if (cur === SCENES.length - 1) { const say = h('p', { class: 'say' }, sc.say); say.style.marginTop = '14px'; root.append(say); }
+  document.querySelectorAll('#outline button').forEach((b, i) => b.classList.toggle('cur', i === cur));
+  document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i <= cur));
+  $('prog').textContent = `${cur + 1}/${SCENES.length}`;
+  $('prev').disabled = cur === 0; $('next').disabled = cur === SCENES.length - 1;
+  if (location.hash !== '#c' + (cur + 1)) history.replaceState(null, '', location.pathname + location.search + '#c' + (cur + 1));
+  $('scene').parentElement.scrollTop = 0;
+}
+function go(i) { cur = Math.max(0, Math.min(SCENES.length - 1, i)); tip.hidden = true; render(); }
+SCENES.forEach((sc, i) => { const li = h('li'), b = h('button', { type: 'button' }); b.append(h('span', { class: 'n' }, i + 1 + '.'), document.createTextNode(sc.title)); b.onclick = () => go(i); li.append(b); $('outline').append(li); $('dots').append(h('i')); });
+$('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1); });
+$('themeBtn').onclick = () => { const r = document.documentElement, d = r.dataset.theme === 'dark'; r.dataset.theme = d ? 'light' : 'dark'; $('themeBtn').textContent = d ? 'Giao diện tối' : 'Giao diện sáng'; render(); };
+$('presentBtn').onclick = () => { document.body.classList.toggle('present'); $('presentBtn').classList.toggle('on'); render(); };
+$('autoBtn').onclick = () => {
+  if (auto) { clearInterval(auto); auto = null; $('autoBtn').classList.remove('on'); $('autoBtn').textContent = 'Tự chạy'; return; }
+  $('autoBtn').classList.add('on'); $('autoBtn').textContent = 'Dừng tự chạy';
+  auto = setInterval(() => { if (cur === SCENES.length - 1) $('autoBtn').click(); else go(cur + 1); }, 15000);
+};
+$('mdBtn').onclick = () => { const a = h('a', { href: URL.createObjectURL(new Blob([scenesMarkdown()], { type: 'text/markdown' })), download: 'KICH_BAN_KET_QUA.md' }); document.body.append(a); a.click(); a.remove(); };
+if (new URLSearchParams(location.search).get('export') === 'md') { const pre = h('pre', { id: '__md' }, scenesMarkdown()); pre.hidden = true; document.body.append(pre); }
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+const params = new URLSearchParams(location.search);
+if (params.get('present') === '1') { document.body.classList.add('present'); $('presentBtn').classList.add('on'); }
+if (params.get('theme') === 'light') { document.documentElement.dataset.theme = 'light'; $('themeBtn').textContent = 'Giao diện tối'; }
+const m = location.hash.match(/^#c(\d+)/); go(m ? +m[1] - 1 : 0);
+window.addEventListener('hashchange', () => { const m = location.hash.match(/^#c(\d+)/); if (m && +m[1] - 1 !== cur) go(+m[1] - 1); });
+</script>
+</body>
+</html>

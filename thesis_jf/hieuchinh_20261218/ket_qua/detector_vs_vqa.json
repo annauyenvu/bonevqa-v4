@@ -1,0 +1,1240 @@
+{
+ "n": 4013,
+ "n_gay": 715,
+ "nguong_detector_theo_fold": {
+  "0": 0.11,
+  "1": 0.084,
+  "2": 0.546,
+  "3": 0.387,
+  "4": 0.547
+ },
+ "ma_tran_nham_lan": {
+  "Detector riêng (có hộp ở ngưỡng riêng)": {
+   "TP": 433,
+   "FN": 282,
+   "FP": 100,
+   "TN": 3198,
+   "do_nhay": 0.606,
+   "do_dac_hieu": 0.97,
+   "precision": 0.812,
+   "f1": 0.694,
+   "do_chinh_xac": 0.905,
+   "ba": 0.788
+  },
+  "JF (p >= 0,5)": {
+   "TP": 529,
+   "FN": 186,
+   "FP": 100,
+   "TN": 3198,
+   "do_nhay": 0.74,
+   "do_dac_hieu": 0.97,
+   "precision": 0.841,
+   "f1": 0.787,
+   "do_chinh_xac": 0.929,
+   "ba": 0.855
+  },
+  "Base, không vùng (p >= 0,5)": {
+   "TP": 400,
+   "FN": 315,
+   "FP": 179,
+   "TN": 3119,
+   "do_nhay": 0.559,
+   "do_dac_hieu": 0.946,
+   "precision": 0.691,
+   "f1": 0.618,
+   "do_chinh_xac": 0.877,
+   "ba": 0.753
+  },
+  "JF, hộp dời đúng chỗ (p >= 0,5)": {
+   "TP": 529,
+   "FN": 186,
+   "FP": 100,
+   "TN": 3198,
+   "do_nhay": 0.74,
+   "do_dac_hieu": 0.97,
+   "precision": 0.841,
+   "f1": 0.787,
+   "do_chinh_xac": 0.929,
+   "ba": 0.855
+  },
+  "JF, hộp đặt ngẫu nhiên (p >= 0,5)": {
+   "TP": 520,
+   "FN": 195,
+   "FP": 95,
+   "TN": 3203,
+   "do_nhay": 0.727,
+   "do_dac_hieu": 0.971,
+   "precision": 0.846,
+   "f1": 0.782,
+   "do_chinh_xac": 0.928,
+   "ba": 0.849
+  }
+ },
+ "xep_hang": {
+  "Detector riêng (điểm hộp cao nhất)": {
+   "auprc": 0.801,
+   "auroc": 0.909
+  },
+  "JF": {
+   "auprc": 0.844,
+   "auroc": 0.929
+  },
+  "Base": {
+   "auprc": 0.716,
+   "auroc": 0.884
+  },
+  "JF, hộp dời đúng chỗ": {
+   "auprc": 0.844,
+   "auroc": 0.929
+  },
+  "JF, hộp đặt ngẫu nhiên": {
+   "auprc": 0.838,
+   "auroc": 0.927
+  }
+ },
+ "doi_quyet_dinh": {
+  "hop_doi_dung_cho": 2,
+  "hop_ngau_nhien": 22,
+  "anh_co_p_khac_khi_doi_cho": 424,
+  "max_chenh_p_doi_cho": 0.424
+ },
+ "jf_tru_detector_do_chinh_xac": {
+  "chenh": 0.024,
+  "ci95": [
+   0.016,
+   0.031
+  ]
+ },
+ "bang_cheo_dung_sai": {
+  "ca_hai_dung": 3551,
+  "detector_dung_JF_sai": 80,
+  "detector_sai_JF_dung": 176,
+  "ca_hai_sai": 206
+ },
+ "phan_tang_IoU_0.5": {
+  "TH1": {
+   "so_anh": 349,
+   "detector_dung": 349,
+   "JF_dung": 338,
+   "JF_ti_le_dung": 0.968,
+   "Base_dung": 217,
+   "Base_ti_le_dung": 0.622,
+   "JF hộp đúng chỗ_dung": 338,
+   "JF hộp đúng chỗ_ti_le_dung": 0.968,
+   "co_dung_cu_kim_loai": 45,
+   "JF_nhan_proposal": {
+    "so_anh": 335,
+    "JF_dung": 329,
+    "Base_dung": 206
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 14,
+    "JF_dung": 9,
+    "Base_dung": 11
+   }
+  },
+  "TH2a": {
+   "so_anh": 84,
+   "detector_dung": 84,
+   "JF_dung": 73,
+   "JF_ti_le_dung": 0.869,
+   "Base_dung": 51,
+   "Base_ti_le_dung": 0.607,
+   "JF hộp đúng chỗ_dung": 73,
+   "JF hộp đúng chỗ_ti_le_dung": 0.869,
+   "co_dung_cu_kim_loai": 17,
+   "JF_nhan_proposal": {
+    "so_anh": 69,
+    "JF_dung": 68,
+    "Base_dung": 43
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 15,
+    "JF_dung": 5,
+    "Base_dung": 8
+   }
+  },
+  "TH2b": {
+   "so_anh": 282,
+   "detector_dung": 0,
+   "JF_dung": 118,
+   "JF_ti_le_dung": 0.418,
+   "Base_dung": 132,
+   "Base_ti_le_dung": 0.468,
+   "JF hộp đúng chỗ_dung": 118,
+   "JF hộp đúng chỗ_ti_le_dung": 0.418,
+   "co_dung_cu_kim_loai": 35,
+   "JF_nhan_proposal": {
+    "so_anh": 26,
+    "JF_dung": 24,
+    "Base_dung": 19
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 256,
+    "JF_dung": 94,
+    "Base_dung": 113
+   }
+  },
+  "TH2c": {
+   "so_anh": 100,
+   "detector_dung": 0,
+   "JF_dung": 58,
+   "JF_ti_le_dung": 0.58,
+   "Base_dung": 83,
+   "Base_ti_le_dung": 0.83,
+   "JF hộp đúng chỗ_dung": 58,
+   "JF hộp đúng chỗ_ti_le_dung": 0.58,
+   "co_dung_cu_kim_loai": 0,
+   "JF_nhan_proposal": {
+    "so_anh": 44,
+    "JF_dung": 4,
+    "Base_dung": 34
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 56,
+    "JF_dung": 54,
+    "Base_dung": 49
+   }
+  },
+  "TH0": {
+   "so_anh": 3198,
+   "detector_dung": 3198,
+   "JF_dung": 3140,
+   "JF_ti_le_dung": 0.982,
+   "Base_dung": 3036,
+   "Base_ti_le_dung": 0.949,
+   "JF hộp đúng chỗ_dung": 3140,
+   "JF hộp đúng chỗ_ti_le_dung": 0.982,
+   "co_dung_cu_kim_loai": 2,
+   "JF_nhan_proposal": {
+    "so_anh": 9,
+    "JF_dung": 1,
+    "Base_dung": 9
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 3189,
+    "JF_dung": 3139,
+    "Base_dung": 3027
+   }
+  }
+ },
+ "phan_tang_IoU_0.25": {
+  "TH1": {
+   "so_anh": 408,
+   "detector_dung": 408,
+   "JF_dung": 390,
+   "JF_ti_le_dung": 0.956,
+   "Base_dung": 256,
+   "Base_ti_le_dung": 0.627,
+   "JF hộp đúng chỗ_dung": 390,
+   "JF hộp đúng chỗ_ti_le_dung": 0.956,
+   "co_dung_cu_kim_loai": 57,
+   "JF_nhan_proposal": {
+    "so_anh": 386,
+    "JF_dung": 380,
+    "Base_dung": 241
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 22,
+    "JF_dung": 10,
+    "Base_dung": 15
+   }
+  },
+  "TH2a": {
+   "so_anh": 25,
+   "detector_dung": 25,
+   "JF_dung": 21,
+   "JF_ti_le_dung": 0.84,
+   "Base_dung": 12,
+   "Base_ti_le_dung": 0.48,
+   "JF hộp đúng chỗ_dung": 21,
+   "JF hộp đúng chỗ_ti_le_dung": 0.84,
+   "co_dung_cu_kim_loai": 5,
+   "JF_nhan_proposal": {
+    "so_anh": 18,
+    "JF_dung": 17,
+    "Base_dung": 8
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 7,
+    "JF_dung": 4,
+    "Base_dung": 4
+   }
+  },
+  "TH2b": {
+   "so_anh": 282,
+   "detector_dung": 0,
+   "JF_dung": 118,
+   "JF_ti_le_dung": 0.418,
+   "Base_dung": 132,
+   "Base_ti_le_dung": 0.468,
+   "JF hộp đúng chỗ_dung": 118,
+   "JF hộp đúng chỗ_ti_le_dung": 0.418,
+   "co_dung_cu_kim_loai": 35,
+   "JF_nhan_proposal": {
+    "so_anh": 26,
+    "JF_dung": 24,
+    "Base_dung": 19
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 256,
+    "JF_dung": 94,
+    "Base_dung": 113
+   }
+  },
+  "TH2c": {
+   "so_anh": 100,
+   "detector_dung": 0,
+   "JF_dung": 58,
+   "JF_ti_le_dung": 0.58,
+   "Base_dung": 83,
+   "Base_ti_le_dung": 0.83,
+   "JF hộp đúng chỗ_dung": 58,
+   "JF hộp đúng chỗ_ti_le_dung": 0.58,
+   "co_dung_cu_kim_loai": 0,
+   "JF_nhan_proposal": {
+    "so_anh": 44,
+    "JF_dung": 4,
+    "Base_dung": 34
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 56,
+    "JF_dung": 54,
+    "Base_dung": 49
+   }
+  },
+  "TH0": {
+   "so_anh": 3198,
+   "detector_dung": 3198,
+   "JF_dung": 3140,
+   "JF_ti_le_dung": 0.982,
+   "Base_dung": 3036,
+   "Base_ti_le_dung": 0.949,
+   "JF hộp đúng chỗ_dung": 3140,
+   "JF hộp đúng chỗ_ti_le_dung": 0.982,
+   "co_dung_cu_kim_loai": 2,
+   "JF_nhan_proposal": {
+    "so_anh": 9,
+    "JF_dung": 1,
+    "Base_dung": 9
+   },
+   "JF_khong_nhan_proposal": {
+    "so_anh": 3189,
+    "JF_dung": 3139,
+    "Base_dung": 3027
+   }
+  }
+ },
+ "ca_minh_hoa": {
+  "TH2c_detector_bao_dong_gia_JF_dung": [
+   {
+    "fold": 2,
+    "image_id": "IMG0000912",
+    "y": 0,
+    "hardware": 0,
+    "n_gt": 0,
+    "det_n": 1,
+    "det_top": 0.65,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      130.3411865234375,
+      225.93690490722656,
+      157.56846618652344,
+      255.3511962890625,
+      0.6495404243469238
+     ]
+    ],
+    "gt_boxes": [],
+    "thr": 0.546,
+    "p_jf": 0.078,
+    "m": true,
+    "p_orc": 0.078,
+    "p_plc": 0.058,
+    "p_base": 0.016
+   },
+   {
+    "fold": 0,
+    "image_id": "IMG0002759",
+    "y": 0,
+    "hardware": 0,
+    "n_gt": 0,
+    "det_n": 1,
+    "det_top": 0.356,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      229.26150512695312,
+      222.57308959960938,
+      244.7767333984375,
+      282.3337707519531,
+      0.3562091588973999
+     ]
+    ],
+    "gt_boxes": [],
+    "thr": 0.11,
+    "p_jf": 0.195,
+    "m": true,
+    "p_orc": 0.195,
+    "p_plc": 0.363,
+    "p_base": 0.056
+   },
+   {
+    "fold": 0,
+    "image_id": "IMG0003261",
+    "y": 0,
+    "hardware": 0,
+    "n_gt": 0,
+    "det_n": 1,
+    "det_top": 0.569,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      88.07594299316406,
+      274.6432189941406,
+      112.63806915283203,
+      296.08026123046875,
+      0.5689853429794312
+     ]
+    ],
+    "gt_boxes": [],
+    "thr": 0.11,
+    "p_jf": 0.482,
+    "m": true,
+    "p_orc": 0.482,
+    "p_plc": 0.765,
+    "p_base": 0.107
+   },
+   {
+    "fold": 0,
+    "image_id": "IMG0003605",
+    "y": 0,
+    "hardware": 0,
+    "n_gt": 0,
+    "det_n": 3,
+    "det_top": 0.244,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      133.08834838867188,
+      147.1840362548828,
+      149.67230224609375,
+      165.0475616455078,
+      0.24436987936496735
+     ],
+     [
+      133.74856567382812,
+      150.1415557861328,
+      148.05409240722656,
+      164.62950134277344,
+      0.1366046965122223
+     ],
+     [
+      132.67832946777344,
+      134.08786010742188,
+      148.85800170898438,
+      166.47702026367188,
+      0.13211405277252197
+     ]
+    ],
+    "gt_boxes": [],
+    "thr": 0.11,
+    "p_jf": 0.427,
+    "m": true,
+    "p_orc": 0.427,
+    "p_plc": 0.475,
+    "p_base": 0.052
+   }
+  ],
+  "TH2a_hop_sai_cho_JF_dung": [
+   {
+    "fold": 4,
+    "image_id": "IMG0002425",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 2,
+    "det_n": 1,
+    "det_top": 0.674,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      65.34830474853516,
+      309.9157409667969,
+      82.86213684082031,
+      329.01422119140625,
+      0.6737371683120728
+     ]
+    ],
+    "gt_boxes": [
+     [
+      94.35702547247328,
+      173.09449465899758,
+      110.77115858668856,
+      186.1511914543961
+     ],
+     [
+      289.0883319638455,
+      130.94001643385377,
+      312.9634346754314,
+      142.8775677896467
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.937,
+    "m": true,
+    "p_orc": 0.945,
+    "p_plc": 0.948,
+    "p_base": 0.054
+   },
+   {
+    "fold": 0,
+    "image_id": "IMG0002768",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.299,
+    "det_best_iou": 0.12,
+    "det_boxes": [
+     [
+      224.05381774902344,
+      136.63494873046875,
+      251.3767852783203,
+      183.21963500976562,
+      0.29878976941108704
+     ]
+    ],
+    "gt_boxes": [
+     [
+      193.2203947368421,
+      117.98026315789474,
+      289.9194078947368,
+      228.1200657894737
+     ]
+    ],
+    "thr": 0.11,
+    "p_jf": 0.962,
+    "m": true,
+    "p_orc": 0.997,
+    "p_plc": 0.986,
+    "p_base": 0.064
+   },
+   {
+    "fold": 3,
+    "image_id": "IMG0002347",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.553,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      856.6803588867188,
+      1.5614147186279297,
+      1104.927978515625,
+      206.76821899414062,
+      0.5534451007843018
+     ]
+    ],
+    "gt_boxes": [
+     [
+      910.6195562859491,
+      1133.5414954806904,
+      1024.2103533278555,
+      1322.8594905505342
+     ]
+    ],
+    "thr": 0.387,
+    "p_jf": 0.997,
+    "m": true,
+    "p_orc": 0.981,
+    "p_plc": 0.966,
+    "p_base": 0.187
+   },
+   {
+    "fold": 1,
+    "image_id": "IMG0002298",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 2,
+    "det_n": 2,
+    "det_top": 0.681,
+    "det_best_iou": 0.151,
+    "det_boxes": [
+     [
+      1285.54833984375,
+      1053.9765625,
+      1333.3189697265625,
+      1102.096923828125,
+      0.6811591982841492
+     ],
+     [
+      1327.6737060546875,
+      604.9182739257812,
+      1416.6063232421875,
+      669.830322265625,
+      0.24604520201683044
+     ]
+    ],
+    "gt_boxes": [
+     [
+      1296.746096959737,
+      641.8241577649959,
+      1430.3861955628595,
+      740.2958093672967
+     ],
+     [
+      329.6138044371405,
+      782.4979457682826,
+      442.1528348397699,
+      875.6943303204602
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.981,
+    "m": true,
+    "p_orc": 0.993,
+    "p_plc": 0.962,
+    "p_base": 0.055
+   },
+   {
+    "fold": 1,
+    "image_id": "IMG0002379",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 2,
+    "det_n": 2,
+    "det_top": 0.681,
+    "det_best_iou": 0.171,
+    "det_boxes": [
+     [
+      1285.54833984375,
+      1053.9765625,
+      1333.3189697265625,
+      1102.096923828125,
+      0.6811591982841492
+     ],
+     [
+      1327.6737060546875,
+      604.9182739257812,
+      1416.6063232421875,
+      669.830322265625,
+      0.24604520201683044
+     ]
+    ],
+    "gt_boxes": [
+     [
+      297.96220213640095,
+      763.1552999178308,
+      429.8438783894823,
+      854.5932621199672
+     ],
+     [
+      1280.9202958093674,
+      633.0320460147905,
+      1384.6672144617912,
+      715.6778964667214
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.981,
+    "m": true,
+    "p_orc": 0.982,
+    "p_plc": 0.88,
+    "p_base": 0.055
+   },
+   {
+    "fold": 3,
+    "image_id": "IMG0002498",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.391,
+    "det_best_iou": 0.0,
+    "det_boxes": [
+     [
+      153.1359100341797,
+      218.4423065185547,
+      179.54788208007812,
+      239.53045654296875,
+      0.3912826478481293
+     ]
+    ],
+    "gt_boxes": [
+     [
+      145.8377156943303,
+      282.77074774034514,
+      159.6405094494659,
+      305.15365653245686
+     ]
+    ],
+    "thr": 0.387,
+    "p_jf": 0.997,
+    "m": true,
+    "p_orc": 0.993,
+    "p_plc": 0.996,
+    "p_base": 0.283
+   }
+  ],
+  "TH2b_detector_bo_sot_JF_dung": [
+   {
+    "fold": 3,
+    "image_id": "IMG0003954",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.074,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      197.32730263157893,
+      257.2417763157895,
+      216.74177631578945,
+      291.9638157894737
+     ]
+    ],
+    "thr": 0.387,
+    "p_jf": 0.834,
+    "m": false,
+    "p_orc": 0.834,
+    "p_plc": 0.834,
+    "p_base": 0.415
+   },
+   {
+    "fold": 1,
+    "image_id": "IMG0002583",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.037,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      336.0924404272802,
+      247.70419063270342,
+      352.133525061627,
+      274.190632703369
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.82,
+    "m": false,
+    "p_orc": 0.82,
+    "p_plc": 0.82,
+    "p_base": 0.453
+   },
+   {
+    "fold": 4,
+    "image_id": "IMG0003395",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 2,
+    "det_n": 0,
+    "det_top": 0.0,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      224.20888157894737,
+      290.0970394736842,
+      233.54276315789474,
+      302.79111842105266
+     ],
+     [
+      204.79440789473682,
+      280.38980263157896,
+      215.99506578947367,
+      309.1381578947368
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.984,
+    "m": false,
+    "p_orc": 0.984,
+    "p_plc": 0.984,
+    "p_base": 0.647
+   },
+   {
+    "fold": 2,
+    "image_id": "IMG0002362",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.029,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      882.2218570254724,
+      1916.8447000821695,
+      1066.8069022185703,
+      2016.2366474938376
+     ]
+    ],
+    "thr": 0.546,
+    "p_jf": 0.666,
+    "m": false,
+    "p_orc": 0.666,
+    "p_plc": 0.666,
+    "p_base": 0.383
+   },
+   {
+    "fold": 1,
+    "image_id": "IMG0001578",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.014,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      235.5709570957096,
+      191.7887788778878,
+      267.7854785478548,
+      226.25082508250827
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.567,
+    "m": false,
+    "p_orc": 0.567,
+    "p_plc": 0.567,
+    "p_base": 0.293
+   },
+   {
+    "fold": 4,
+    "image_id": "IMG0002351",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.025,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      1196.963023829088,
+      1497.97863599014,
+      1331.8520953163518,
+      1715.6943303204603
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.674,
+    "m": false,
+    "p_orc": 0.674,
+    "p_plc": 0.674,
+    "p_base": 0.434
+   },
+   {
+    "fold": 4,
+    "image_id": "IMG0000019",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.083,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      1242.2970297029703,
+      929.1089108910893,
+      1515.5643564356437,
+      1076.4356435643565
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.669,
+    "m": false,
+    "p_orc": 0.669,
+    "p_plc": 0.669,
+    "p_base": 0.451
+   },
+   {
+    "fold": 0,
+    "image_id": "IMG0003373",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 2,
+    "det_n": 0,
+    "det_top": 0.015,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      209.64802631578945,
+      230.36019736842107,
+      224.20888157894737,
+      247.16118421052633
+     ],
+     [
+      199.9407894736842,
+      153.07565789473685,
+      213.00822368421052,
+      174.35690789473685
+     ]
+    ],
+    "thr": 0.11,
+    "p_jf": 0.656,
+    "m": false,
+    "p_orc": 0.656,
+    "p_plc": 0.656,
+    "p_base": 0.499
+   }
+  ],
+  "TH2b_bo_sot_JF_co_proposal_thap_dung": [
+   {
+    "fold": 4,
+    "image_id": "IMG0002549",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.497,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      47.3960558751027,
+      194.31552999178308,
+      116.96959737058339,
+      220.98027937551356
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.993,
+    "m": true,
+    "p_orc": 0.986,
+    "p_plc": 0.986,
+    "p_base": 0.014
+   },
+   {
+    "fold": 4,
+    "image_id": "IMG0003341",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 2,
+    "det_n": 0,
+    "det_top": 0.444,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      332.51973684210526,
+      315.33223684210526,
+      399.38980263157896,
+      373.0
+     ],
+     [
+      50.62253289473682,
+      214.41365131578948,
+      118.10608552631577,
+      294.78042763157896
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.996,
+    "m": true,
+    "p_orc": 0.984,
+    "p_plc": 0.995,
+    "p_base": 0.035
+   },
+   {
+    "fold": 3,
+    "image_id": "IMG0001392",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.323,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      97.96713229252258,
+      123.51602300739523,
+      131.68118323746918,
+      144.66392769104354
+     ]
+    ],
+    "thr": 0.387,
+    "p_jf": 0.784,
+    "m": true,
+    "p_orc": 0.736,
+    "p_plc": 0.932,
+    "p_base": 0.022
+   },
+   {
+    "fold": 3,
+    "image_id": "IMG0002430",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.333,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      208.1368118323747,
+      215.99506984387844,
+      235.36935086277734,
+      232.40920295809372
+     ]
+    ],
+    "thr": 0.387,
+    "p_jf": 0.98,
+    "m": true,
+    "p_orc": 0.893,
+    "p_plc": 0.624,
+    "p_base": 0.342
+   }
+  ],
+  "TH1_detector_dung_JF_sai": [
+   {
+    "fold": 1,
+    "image_id": "IMG0002428",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.122,
+    "det_best_iou": 0.789,
+    "det_boxes": [
+     [
+      151.52362060546875,
+      95.88573455810547,
+      192.56187438964844,
+      186.92088317871094,
+      0.12170460820198059
+     ]
+    ],
+    "gt_boxes": [
+     [
+      155.9100246507806,
+      104.08052588331965,
+      192.46877567789647,
+      184.65899753492198
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.027,
+    "m": false,
+    "p_orc": 0.027,
+    "p_plc": 0.027,
+    "p_base": 0.028
+   },
+   {
+    "fold": 3,
+    "image_id": "IMG0003626",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.819,
+    "det_best_iou": 0.861,
+    "det_boxes": [
+     [
+      210.0231475830078,
+      231.54318237304688,
+      230.38067626953125,
+      265.5950927734375,
+      0.8185486793518066
+     ]
+    ],
+    "gt_boxes": [
+     [
+      210.39473684210526,
+      232.97368421052633,
+      229.4358552631579,
+      264.3355263157895
+     ]
+    ],
+    "thr": 0.387,
+    "p_jf": 0.074,
+    "m": true,
+    "p_orc": 0.08,
+    "p_plc": 0.114,
+    "p_base": 0.015
+   },
+   {
+    "fold": 1,
+    "image_id": "IMG0003310",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.224,
+    "det_best_iou": 0.525,
+    "det_boxes": [
+     [
+      213.0663299560547,
+      199.622314453125,
+      229.8449249267578,
+      227.21302795410156,
+      0.22429092228412628
+     ]
+    ],
+    "gt_boxes": [
+     [
+      214.5016447368421,
+      196.01151315789474,
+      227.19572368421052,
+      220.65296052631578
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.116,
+    "m": false,
+    "p_orc": 0.116,
+    "p_plc": 0.116,
+    "p_base": 0.081
+   },
+   {
+    "fold": 1,
+    "image_id": "IMG0003280",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 1,
+    "det_top": 0.419,
+    "det_best_iou": 0.902,
+    "det_boxes": [
+     [
+      164.82252502441406,
+      144.51498413085938,
+      183.99310302734375,
+      167.92037963867188,
+      0.4185784161090851
+     ]
+    ],
+    "gt_boxes": [
+     [
+      165.21875,
+      144.48848684210526,
+      185.3799342105263,
+      167.63651315789474
+     ]
+    ],
+    "thr": 0.084,
+    "p_jf": 0.14,
+    "m": false,
+    "p_orc": 0.14,
+    "p_plc": 0.14,
+    "p_base": 0.433
+   }
+  ],
+  "TH2b_detector_bo_sot_JF_cung_sai": [
+   {
+    "fold": 2,
+    "image_id": "IMG0003077",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.005,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      159.24506578947367,
+      398.74342105263156,
+      176.79276315789474,
+      426.3717105263158
+     ]
+    ],
+    "thr": 0.546,
+    "p_jf": 0.004,
+    "m": false,
+    "p_orc": 0.004,
+    "p_plc": 0.004,
+    "p_base": 0.008
+   },
+   {
+    "fold": 2,
+    "image_id": "IMG0002437",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.166,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      158.89441248972884,
+      223.0829909613805,
+      172.69720624486442,
+      268.9679539852096
+     ]
+    ],
+    "thr": 0.546,
+    "p_jf": 0.006,
+    "m": false,
+    "p_orc": 0.006,
+    "p_plc": 0.006,
+    "p_base": 0.011
+   },
+   {
+    "fold": 2,
+    "image_id": "IMG0003309",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.016,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      276.99917763157896,
+      228.83059210526315,
+      322.39720394736844,
+      251.83634868421052
+     ]
+    ],
+    "thr": 0.546,
+    "p_jf": 0.006,
+    "m": false,
+    "p_orc": 0.006,
+    "p_plc": 0.006,
+    "p_base": 0.01
+   },
+   {
+    "fold": 4,
+    "image_id": "IMG0003308",
+    "y": 1,
+    "hardware": 0,
+    "n_gt": 1,
+    "det_n": 0,
+    "det_top": 0.06,
+    "det_best_iou": 0.0,
+    "det_boxes": [],
+    "gt_boxes": [
+     [
+      152.15131578947367,
+      260.22861842105266,
+      199.9407894736842,
+      298.6842105263158
+     ]
+    ],
+    "thr": 0.547,
+    "p_jf": 0.007,
+    "m": false,
+    "p_orc": 0.007,
+    "p_plc": 0.007,
+    "p_base": 0.007
+   }
+  ]
+ }
+}

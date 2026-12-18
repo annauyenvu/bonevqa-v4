@@ -1,0 +1,114 @@
+{
+  "role": "test",
+  "reference": "J_v4cf_yolojoint_btxrd",
+  "n_boot": 2000,
+  "seed": 20261114,
+  "checkpoints": {
+    "J_v4cf_yolojoint_btxrd": "d113fc2f11b3c205cde3f2cd873e1cd4e168b0ea642453bb9fa69bb297b0f5f0",
+    "JF_v4cf_yolojoint_btxrd_r0.02": "1cecc9ff889e93ed5a091d4c3409fe54d52ce58d0748208ddb9e9aea7e3f3b89"
+  },
+  "endpoints": {
+    "tumor": {
+      "n": 1395,
+      "groups": 692,
+      "metrics": {
+        "J_v4cf_yolojoint_btxrd": {
+          "auprc": 0.8377984687133513,
+          "auroc": 0.8271322242780954
+        },
+        "JF_v4cf_yolojoint_btxrd_r0.02": {
+          "auprc": 0.8913899928414954,
+          "auroc": 0.8543506836011086
+        }
+      },
+      "diff_vs_reference": {
+        "JF_v4cf_yolojoint_btxrd_r0.02": {
+          "auprc": {
+            "diff": 0.05359152412814416,
+            "ci95": [
+              0.025527867818237196,
+              0.08181865476681678
+            ],
+            "resamples": 2000
+          },
+          "auroc": {
+            "diff": 0.027218459323013144,
+            "ci95": [
+              0.008437797535042674,
+              0.04593033650506695
+            ],
+            "resamples": 2000
+          }
+        }
+      }
+    },
+    "malignancy": {
+      "n": 791,
+      "groups": 437,
+      "metrics": {
+        "J_v4cf_yolojoint_btxrd": {
+          "auprc": 0.39975983635634776,
+          "auroc": 0.6496301759993444
+        },
+        "JF_v4cf_yolojoint_btxrd_r0.02": {
+          "auprc": 0.4410845153348708,
+          "auroc": 0.7113938574384822
+        }
+      },
+      "diff_vs_reference": {
+        "JF_v4cf_yolojoint_btxrd_r0.02": {
+          "auprc": {
+            "diff": 0.041324678978523044,
+            "ci95": [
+              -0.019147217035387416,
+              0.10459060702245672
+            ],
+            "resamples": 2000
+          },
+          "auroc": {
+            "diff": 0.061763681439137796,
+            "ci95": [
+              0.024021776098864432,
+              0.10028634484646058
+            ],
+            "resamples": 2000
+          }
+        }
+      }
+    },
+    "diagnosis": {
+      "n": 791,
+      "groups": 437,
+      "metrics": {
+        "J_v4cf_yolojoint_btxrd": {
+          "accuracy": 0.35651074589127685,
+          "balanced_accuracy": 0.16781090765047985
+        },
+        "JF_v4cf_yolojoint_btxrd_r0.02": {
+          "accuracy": 0.3577749683944374,
+          "balanced_accuracy": 0.16469265392107257
+        }
+      },
+      "diff_vs_reference": {
+        "JF_v4cf_yolojoint_btxrd_r0.02": {
+          "accuracy": {
+            "diff": 0.0012642225031605503,
+            "ci95": [
+              -0.023871604238088318,
+              0.024521715389784933
+            ],
+            "resamples": 2000
+          },
+          "balanced_accuracy": {
+            "diff": -0.003118253729407272,
+            "ci95": [
+              -0.0190242694834329,
+              0.011232295301627934
+            ],
+            "resamples": 2000
+          }
+        }
+      }
+    }
+  }
+}

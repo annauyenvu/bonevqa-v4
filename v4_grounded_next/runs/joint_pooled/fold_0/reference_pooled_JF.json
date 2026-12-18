@@ -1,0 +1,2168 @@
+{
+  "n_boot": 2000,
+  "seed": 20261114,
+  "runs": {
+    "JF_v4cf_yolojoint_btxrd_r0.02": {
+      "btxrd": {
+        "candidates": [
+          "giant cell tumor",
+          "multiple osteochondromas",
+          "osteochondroma",
+          "osteofibroma",
+          "osteosarcoma",
+          "other benign bone tumor",
+          "other malignant bone tumor",
+          "simple bone cyst",
+          "synovial osteochondroma"
+        ],
+        "kg_node": {
+          "giant cell tumor": "giant_cell_tumor",
+          "multiple osteochondromas": "multiple_osteochondromas",
+          "osteochondroma": "osteochondroma",
+          "osteofibroma": "ossifying_fibroma",
+          "osteosarcoma": "osteosarcoma",
+          "other benign bone tumor": "cat_benign_tumor",
+          "other malignant bone tumor": "cat_malignant_tumor",
+          "simple bone cyst": "simple_bone_cyst",
+          "synovial osteochondroma": "synovial_chondromatosis"
+        },
+        "diagnosis": {
+          "model_val": {
+            "n": 134,
+            "n_by_class": {
+              "giant cell tumor": 9,
+              "multiple osteochondromas": 11,
+              "osteochondroma": 65,
+              "osteofibroma": 10,
+              "osteosarcoma": 11,
+              "other benign bone tumor": 2,
+              "other malignant bone tumor": 1,
+              "simple bone cyst": 16,
+              "synovial osteochondroma": 9
+            },
+            "methods": {
+              "image only (plain question)": {
+                "accuracy": 0.5373134328358209,
+                "balanced_accuracy": 0.23316822066822068,
+                "benign_vs_malignant_accuracy": 0.8731343283582089,
+                "classes_predicted": 4,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.09090909090909091,
+                  "osteochondroma": 0.8769230769230769,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.3125,
+                  "synovial osteochondroma": 0.0
+                }
+              },
+              "wording: age, sex in the question": {
+                "accuracy": 0.5597014925373134,
+                "balanced_accuracy": 0.2676282051282051,
+                "benign_vs_malignant_accuracy": 0.8731343283582089,
+                "classes_predicted": 4,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.18181818181818182,
+                  "osteochondroma": 0.8461538461538461,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.5625,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.022905167351732217,
+                    0.07352941176470595
+                  ],
+                  "balanced_accuracy": [
+                    0.002016002327316367,
+                    0.08398935746173469
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.02238805970149249,
+                  "balanced_accuracy": 0.03445998445998444
+                }
+              },
+              "wording: age, sex, site in the question": {
+                "accuracy": 0.5298507462686567,
+                "balanced_accuracy": 0.20212703962703962,
+                "benign_vs_malignant_accuracy": 0.8656716417910447,
+                "classes_predicted": 3,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 0.9384615384615385,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0625,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.07201451612903233,
+                    0.0601566836554473
+                  ],
+                  "balanced_accuracy": [
+                    -0.08750507703081234,
+                    0.010510815437286007
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.007462686567164201,
+                  "balanced_accuracy": -0.03104118104118106
+                }
+              },
+              "image + data prior (age + sex)": {
+                "accuracy": 0.5597014925373134,
+                "balanced_accuracy": 0.25208926875593546,
+                "benign_vs_malignant_accuracy": 0.835820895522388,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.18181818181818182,
+                  "osteochondroma": 0.9076923076923077,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.25,
+                  "synovial osteochondroma": 0.1111111111111111
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.025909961685823747,
+                    0.08596297554347812
+                  ],
+                  "balanced_accuracy": [
+                    -0.015743202342778585,
+                    0.05608031532285049
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.02238805970149249,
+                  "balanced_accuracy": 0.018921048087714776
+                }
+              },
+              "metadata only (age + sex)": {
+                "accuracy": 0.48507462686567165,
+                "balanced_accuracy": 0.1111111111111111,
+                "benign_vs_malignant_accuracy": 0.9104477611940298,
+                "classes_predicted": 1,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 1.0,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.145999559526806,
+                    0.038468992248061946
+                  ],
+                  "balanced_accuracy": [
+                    -0.20394991541890053,
+                    -0.06857800137598902
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.05223880597014924,
+                  "balanced_accuracy": -0.12205710955710958
+                }
+              },
+              "image + data prior (site)": {
+                "accuracy": 0.582089552238806,
+                "balanced_accuracy": 0.30258676508676513,
+                "benign_vs_malignant_accuracy": 0.8432835820895522,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.2727272727272727,
+                  "osteochondroma": 0.8615384615384616,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.4375,
+                  "synovial osteochondroma": 0.3333333333333333
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.014388489208633115,
+                    0.11347517730496448
+                  ],
+                  "balanced_accuracy": [
+                    -0.004890309343434338,
+                    0.1969041192725402
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.04477611940298509,
+                  "balanced_accuracy": 0.06941854441854445
+                }
+              },
+              "metadata only (site)": {
+                "accuracy": 0.5149253731343284,
+                "balanced_accuracy": 0.24724164724164727,
+                "benign_vs_malignant_accuracy": 0.8134328358208955,
+                "classes_predicted": 4,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.2727272727272727,
+                  "osteochondroma": 0.8615384615384616,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.09090909090909091,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 1.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.1556036745406824,
+                    0.11267870380175786
+                  ],
+                  "balanced_accuracy": [
+                    -0.0830255586675805,
+                    0.13488421504965623
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.02238805970149249,
+                  "balanced_accuracy": 0.014073426573426584
+                }
+              },
+              "image + data prior (age + sex + site + region + view)": {
+                "accuracy": 0.6119402985074627,
+                "balanced_accuracy": 0.3336873003539671,
+                "benign_vs_malignant_accuracy": 0.8507462686567164,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.36363636363636365,
+                  "osteochondroma": 0.8769230769230769,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.5,
+                  "synovial osteochondroma": 0.4444444444444444
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    0.0076307180164150975,
+                    0.1463542555005968
+                  ],
+                  "balanced_accuracy": [
+                    0.018441909514512012,
+                    0.22637027144288455
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.07462686567164178,
+                  "balanced_accuracy": 0.10051907968574642
+                }
+              },
+              "metadata only (age + sex + site + region + view)": {
+                "accuracy": 0.5373134328358209,
+                "balanced_accuracy": 0.2848581973581974,
+                "benign_vs_malignant_accuracy": 0.7238805970149254,
+                "classes_predicted": 7,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.2727272727272727,
+                  "osteochondroma": 0.8307692307692308,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.2727272727272727,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.1875,
+                  "synovial osteochondroma": 1.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.1278195488721805,
+                    0.12097385141739977
+                  ],
+                  "balanced_accuracy": [
+                    -0.045280886569517544,
+                    0.18068526785714267
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.0,
+                  "balanced_accuracy": 0.05168997668997671
+                }
+              },
+              "image + KG prior (age, site edges)": {
+                "accuracy": 0.5522388059701493,
+                "balanced_accuracy": 0.26608499525166196,
+                "benign_vs_malignant_accuracy": 0.8582089552238806,
+                "classes_predicted": 6,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.18181818181818182,
+                  "osteochondroma": 0.8461538461538461,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.8181818181818182,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.4375,
+                  "synovial osteochondroma": 0.1111111111111111
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.022556390977443552,
+                    0.051094890510948954
+                  ],
+                  "balanced_accuracy": [
+                    0.0008791916013109584,
+                    0.07799872757073834
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.014925373134328401,
+                  "balanced_accuracy": 0.03291677458344128
+                }
+              },
+              "KG prior only (age, site edges)": {
+                "accuracy": 0.14925373134328357,
+                "balanced_accuracy": 0.27582124665458,
+                "benign_vs_malignant_accuracy": 0.7089552238805971,
+                "classes_predicted": 6,
+                "recall_by_class": {
+                  "giant cell tumor": 0.5555555555555556,
+                  "multiple osteochondromas": 0.6363636363636364,
+                  "osteochondroma": 0.046153846153846156,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.18181818181818182,
+                  "other benign bone tumor": 1.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0625,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.5514838235294117,
+                    -0.21321263094278822
+                  ],
+                  "balanced_accuracy": [
+                    -0.19057860849257735,
+                    0.13988632750365335
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.3880597014925373,
+                  "balanced_accuracy": 0.04265302598635934
+                }
+              },
+              "majority class (no image, no metadata)": {
+                "accuracy": 0.48507462686567165,
+                "balanced_accuracy": 0.1111111111111111,
+                "benign_vs_malignant_accuracy": 0.9104477611940298,
+                "classes_predicted": 1,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 1.0,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.1470588235294117,
+                    0.037601105035315524
+                  ],
+                  "balanced_accuracy": [
+                    -0.20461589149548715,
+                    -0.06871554931030738
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.05223880597014924,
+                  "balanced_accuracy": -0.12205710955710958
+                }
+              }
+            }
+          },
+          "test": {
+            "n": 791,
+            "n_by_class": {
+              "giant cell tumor": 62,
+              "multiple osteochondromas": 136,
+              "osteochondroma": 245,
+              "osteofibroma": 19,
+              "osteosarcoma": 121,
+              "other benign bone tumor": 62,
+              "other malignant bone tumor": 32,
+              "simple bone cyst": 102,
+              "synovial osteochondroma": 12
+            },
+            "methods": {
+              "image only (plain question)": {
+                "accuracy": 0.3805309734513274,
+                "balanced_accuracy": 0.17557132127414787,
+                "benign_vs_malignant_accuracy": 0.7737041719342604,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.051470588235294115,
+                  "osteochondroma": 0.889795918367347,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5702479338842975,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.06862745098039216,
+                  "synovial osteochondroma": 0.0
+                }
+              },
+              "wording: age, sex in the question": {
+                "accuracy": 0.3691529709228824,
+                "balanced_accuracy": 0.16936507385323274,
+                "benign_vs_malignant_accuracy": 0.7749683944374209,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.09558823529411764,
+                  "osteochondroma": 0.8693877551020408,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.47107438016528924,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.08823529411764706,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.027595269382391596,
+                    0.003731459452426545
+                  ],
+                  "balanced_accuracy": [
+                    -0.01573280016882487,
+                    0.0026600165834192078
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.011378002528445008,
+                  "balanced_accuracy": -0.006206247420915134
+                }
+              },
+              "wording: age, sex, site in the question": {
+                "accuracy": 0.3577749683944374,
+                "balanced_accuracy": 0.1548359288619029,
+                "benign_vs_malignant_accuracy": 0.786346396965866,
+                "classes_predicted": 3,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 0.9224489795918367,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.47107438016528924,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.04092283048485093,
+                    -0.005187398016819366
+                  ],
+                  "balanced_accuracy": [
+                    -0.0324411818582359,
+                    -0.01007954371206442
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.022756005056890016,
+                  "balanced_accuracy": -0.02073539241224498
+                }
+              },
+              "image + data prior (age + sex)": {
+                "accuracy": 0.38179519595448796,
+                "balanced_accuracy": 0.1795206624964628,
+                "benign_vs_malignant_accuracy": 0.7850821744627055,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.19852941176470587,
+                  "osteochondroma": 0.8530612244897959,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.4793388429752066,
+                  "other benign bone tumor": 0.016129032258064516,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.06862745098039216,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.021417406698195654,
+                    0.025775696509782484
+                  ],
+                  "balanced_accuracy": [
+                    -0.00881118790133042,
+                    0.01858810212516333
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.0012642225031605503,
+                  "balanced_accuracy": 0.003949341222314939
+                }
+              },
+              "metadata only (age + sex)": {
+                "accuracy": 0.30973451327433627,
+                "balanced_accuracy": 0.1111111111111111,
+                "benign_vs_malignant_accuracy": 0.8065739570164349,
+                "classes_predicted": 1,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 1.0,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.10412174774450252,
+                    -0.03721388945962611
+                  ],
+                  "balanced_accuracy": [
+                    -0.07872714033293822,
+                    -0.05065580442050521
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.07079646017699115,
+                  "balanced_accuracy": -0.06446021016303677
+                }
+              },
+              "image + data prior (site)": {
+                "accuracy": 0.45132743362831856,
+                "balanced_accuracy": 0.2514408447107626,
+                "benign_vs_malignant_accuracy": 0.7623261694058154,
+                "classes_predicted": 6,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.4852941176470588,
+                  "osteochondroma": 0.8530612244897959,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5702479338842975,
+                  "other benign bone tumor": 0.016129032258064516,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.08823529411764706,
+                  "synovial osteochondroma": 0.25
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    0.04025843482069164,
+                    0.10394277023203168
+                  ],
+                  "balanced_accuracy": [
+                    0.04165644321490071,
+                    0.11424789801523916
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.07079646017699115,
+                  "balanced_accuracy": 0.07586952343661474
+                }
+              },
+              "metadata only (site)": {
+                "accuracy": 0.42604298356510745,
+                "balanced_accuracy": 0.2826379771375952,
+                "benign_vs_malignant_accuracy": 0.7117572692793932,
+                "classes_predicted": 4,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.6470588235294118,
+                  "osteochondroma": 0.889795918367347,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.17355371900826447,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.8333333333333334
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.006537750385207978,
+                    0.09354434522768497
+                  ],
+                  "balanced_accuracy": [
+                    0.050727243762142354,
+                    0.14161008085496402
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.04551201011378003,
+                  "balanced_accuracy": 0.10706665586344732
+                }
+              },
+              "image + data prior (age + sex + site + region + view)": {
+                "accuracy": 0.46270543615676357,
+                "balanced_accuracy": 0.25430033976326394,
+                "benign_vs_malignant_accuracy": 0.7737041719342604,
+                "classes_predicted": 7,
+                "recall_by_class": {
+                  "giant cell tumor": 0.03225806451612903,
+                  "multiple osteochondromas": 0.5588235294117647,
+                  "osteochondroma": 0.8367346938775511,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5702479338842975,
+                  "other benign bone tumor": 0.016129032258064516,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.10784313725490197,
+                  "synovial osteochondroma": 0.16666666666666666
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    0.04960702804383241,
+                    0.11611298457781585
+                  ],
+                  "balanced_accuracy": [
+                    0.04925242399199486,
+                    0.11777746263481584
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.08217446270543616,
+                  "balanced_accuracy": 0.07872901848911606
+                }
+              },
+              "metadata only (age + sex + site + region + view)": {
+                "accuracy": 0.4361567635903919,
+                "balanced_accuracy": 0.2943227950263609,
+                "benign_vs_malignant_accuracy": 0.7370417193426043,
+                "classes_predicted": 7,
+                "recall_by_class": {
+                  "giant cell tumor": 0.04838709677419355,
+                  "multiple osteochondromas": 0.6323529411764706,
+                  "osteochondroma": 0.7510204081632653,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.4132231404958678,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.13725490196078433,
+                  "synovial osteochondroma": 0.6666666666666666
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    0.0013187472158448052,
+                    0.10671512345396872
+                  ],
+                  "balanced_accuracy": [
+                    0.060670716756257494,
+                    0.1618019809328452
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.05562579013906449,
+                  "balanced_accuracy": 0.11875147375221301
+                }
+              },
+              "image + KG prior (age, site edges)": {
+                "accuracy": 0.3805309734513274,
+                "balanced_accuracy": 0.18212692079408854,
+                "benign_vs_malignant_accuracy": 0.7661188369152971,
+                "classes_predicted": 6,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.13970588235294118,
+                  "osteochondroma": 0.8367346938775511,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5289256198347108,
+                  "other benign bone tumor": 0.016129032258064516,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.11764705882352941,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.019257940287382546,
+                    0.01877392882042149
+                  ],
+                  "balanced_accuracy": [
+                    -0.004185352489134397,
+                    0.01863824190368039
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.0,
+                  "balanced_accuracy": 0.006555599519940669
+                }
+              },
+              "KG prior only (age, site edges)": {
+                "accuracy": 0.213653603034134,
+                "balanced_accuracy": 0.21572764447465648,
+                "benign_vs_malignant_accuracy": 0.7749683944374209,
+                "classes_predicted": 7,
+                "recall_by_class": {
+                  "giant cell tumor": 0.6774193548387096,
+                  "multiple osteochondromas": 0.8014705882352942,
+                  "osteochondroma": 0.02040816326530612,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.024793388429752067,
+                  "other benign bone tumor": 0.06451612903225806,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0196078431372549,
+                  "synovial osteochondroma": 0.3333333333333333
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.24942688717864744,
+                    -0.08740205330122676
+                  ],
+                  "balanced_accuracy": [
+                    -0.012498967111612615,
+                    0.09852449116050704
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.16687737041719342,
+                  "balanced_accuracy": 0.040156323200508603
+                }
+              },
+              "majority class (no image, no metadata)": {
+                "accuracy": 0.30973451327433627,
+                "balanced_accuracy": 0.1111111111111111,
+                "benign_vs_malignant_accuracy": 0.8065739570164349,
+                "classes_predicted": 1,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 1.0,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.10552338469223685,
+                    -0.03707905111805489
+                  ],
+                  "balanced_accuracy": [
+                    -0.07887536278872236,
+                    -0.049865039728383874
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.07079646017699115,
+                  "balanced_accuracy": -0.06446021016303677
+                }
+              }
+            }
+          },
+          "external": {
+            "n": 522,
+            "n_by_class": {
+              "giant cell tumor": 48,
+              "multiple osteochondromas": 95,
+              "osteochondroma": 125,
+              "osteofibroma": 11,
+              "osteosarcoma": 82,
+              "other benign bone tumor": 43,
+              "other malignant bone tumor": 25,
+              "simple bone cyst": 89,
+              "synovial osteochondroma": 4
+            },
+            "methods": {
+              "image only (plain question)": {
+                "accuracy": 0.29693486590038315,
+                "balanced_accuracy": 0.16037085222419345,
+                "benign_vs_malignant_accuracy": 0.7375478927203065,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.06315789473684211,
+                  "osteochondroma": 0.824,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.056179775280898875,
+                  "synovial osteochondroma": 0.0
+                }
+              },
+              "wording: age, sex in the question": {
+                "accuracy": 0.29310344827586204,
+                "balanced_accuracy": 0.15774480871952423,
+                "benign_vs_malignant_accuracy": 0.7413793103448276,
+                "classes_predicted": 4,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.10526315789473684,
+                  "osteochondroma": 0.808,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.43902439024390244,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.06741573033707865,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.01701565835531564,
+                    0.011010188048051086
+                  ],
+                  "balanced_accuracy": [
+                    -0.010847790221896551,
+                    0.00546797564725522
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.003831417624521105,
+                  "balanced_accuracy": -0.0026260435046692177
+                }
+              },
+              "wording: age, sex, site in the question": {
+                "accuracy": 0.2739463601532567,
+                "balanced_accuracy": 0.1420271002710027,
+                "benign_vs_malignant_accuracy": 0.7528735632183908,
+                "classes_predicted": 2,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 0.888,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.3902439024390244,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.046041134240357995,
+                    0.0
+                  ],
+                  "balanced_accuracy": [
+                    -0.03289627777209549,
+                    -0.004541678023516563
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.022988505747126464,
+                  "balanced_accuracy": -0.01834375195319074
+                }
+              },
+              "image + data prior (age + sex)": {
+                "accuracy": 0.30842911877394635,
+                "balanced_accuracy": 0.16936932306569502,
+                "benign_vs_malignant_accuracy": 0.764367816091954,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.18947368421052632,
+                  "osteochondroma": 0.792,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.4634146341463415,
+                  "other benign bone tumor": 0.023255813953488372,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.056179775280898875,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.01294262960595643,
+                    0.036585365853658514
+                  ],
+                  "balanced_accuracy": [
+                    -0.006087818355591364,
+                    0.025348191781886745
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.011494252873563204,
+                  "balanced_accuracy": 0.008998470841501571
+                }
+              },
+              "metadata only (age + sex)": {
+                "accuracy": 0.23946360153256704,
+                "balanced_accuracy": 0.1111111111111111,
+                "benign_vs_malignant_accuracy": 0.7950191570881227,
+                "classes_predicted": 1,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 1.0,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.10021245562797952,
+                    -0.015774478932373666
+                  ],
+                  "balanced_accuracy": [
+                    -0.0703901872378509,
+                    -0.030075939854300494
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.057471264367816105,
+                  "balanced_accuracy": -0.049259741113082345
+                }
+              },
+              "image + data prior (site)": {
+                "accuracy": 0.36590038314176243,
+                "balanced_accuracy": 0.20613098331387641,
+                "benign_vs_malignant_accuracy": 0.7260536398467433,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.4631578947368421,
+                  "osteochondroma": 0.776,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5365853658536586,
+                  "other benign bone tumor": 0.023255813953488372,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.056179775280898875,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    0.03658419324577864,
+                    0.10433154910427471
+                  ],
+                  "balanced_accuracy": [
+                    0.029881382377512384,
+                    0.06571181073960976
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.06896551724137928,
+                  "balanced_accuracy": 0.045760131089682965
+                }
+              },
+              "metadata only (site)": {
+                "accuracy": 0.3448275862068966,
+                "balanced_accuracy": 0.2370503494508629,
+                "benign_vs_malignant_accuracy": 0.6819923371647509,
+                "classes_predicted": 4,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.6105263157894737,
+                  "osteochondroma": 0.84,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.18292682926829268,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.5
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.007859710973232813,
+                    0.10546157750706214
+                  ],
+                  "balanced_accuracy": [
+                    0.0005655369340698675,
+                    0.1484593564349299
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.047892720306513425,
+                  "balanced_accuracy": 0.07667949722666945
+                }
+              },
+              "image + data prior (age + sex + site + region + view)": {
+                "accuracy": 0.3850574712643678,
+                "balanced_accuracy": 0.2182930144078716,
+                "benign_vs_malignant_accuracy": 0.7432950191570882,
+                "classes_predicted": 5,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.5684210526315789,
+                  "osteochondroma": 0.768,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.5487804878048781,
+                  "other benign bone tumor": 0.023255813953488372,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.056179775280898875,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    0.05020042997267883,
+                    0.12910779276386206
+                  ],
+                  "balanced_accuracy": [
+                    0.04025474297605125,
+                    0.0774683491092926
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.08812260536398464,
+                  "balanced_accuracy": 0.057922162183678155
+                }
+              },
+              "metadata only (age + sex + site + region + view)": {
+                "accuracy": 0.3563218390804598,
+                "balanced_accuracy": 0.23092866560145986,
+                "benign_vs_malignant_accuracy": 0.7203065134099617,
+                "classes_predicted": 7,
+                "recall_by_class": {
+                  "giant cell tumor": 0.020833333333333332,
+                  "multiple osteochondromas": 0.5894736842105263,
+                  "osteochondroma": 0.632,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.45121951219512196,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.1348314606741573,
+                  "synovial osteochondroma": 0.25
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -4.62107208872438e-05,
+                    0.11628336843915227
+                  ],
+                  "balanced_accuracy": [
+                    0.019446363074070248,
+                    0.11836490612556716
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.05938697318007663,
+                  "balanced_accuracy": 0.07055781337726641
+                }
+              },
+              "image + KG prior (age, site edges)": {
+                "accuracy": 0.2988505747126437,
+                "balanced_accuracy": 0.16419673097972848,
+                "benign_vs_malignant_accuracy": 0.7375478927203065,
+                "classes_predicted": 6,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.1368421052631579,
+                  "osteochondroma": 0.752,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.4878048780487805,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.10112359550561797,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.020522675380796253,
+                    0.021623576560285414
+                  ],
+                  "balanced_accuracy": [
+                    -0.007794900182156636,
+                    0.014711210824918062
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": 0.0019157088122605526,
+                  "balanced_accuracy": 0.003825878755535028
+                }
+              },
+              "KG prior only (age, site edges)": {
+                "accuracy": 0.22988505747126436,
+                "balanced_accuracy": 0.23976846872865465,
+                "benign_vs_malignant_accuracy": 0.7931034482758621,
+                "classes_predicted": 7,
+                "recall_by_class": {
+                  "giant cell tumor": 0.75,
+                  "multiple osteochondromas": 0.7684210526315789,
+                  "osteochondroma": 0.024,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.09302325581395349,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.02247191011235955,
+                  "synovial osteochondroma": 0.5
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.15789473684210525,
+                    0.030011904761904722
+                  ],
+                  "balanced_accuracy": [
+                    -0.0029344542666737976,
+                    0.15718542686966783
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.06704980842911878,
+                  "balanced_accuracy": 0.0793976165044612
+                }
+              },
+              "majority class (no image, no metadata)": {
+                "accuracy": 0.23946360153256704,
+                "balanced_accuracy": 0.1111111111111111,
+                "benign_vs_malignant_accuracy": 0.7950191570881227,
+                "classes_predicted": 1,
+                "recall_by_class": {
+                  "giant cell tumor": 0.0,
+                  "multiple osteochondromas": 0.0,
+                  "osteochondroma": 1.0,
+                  "osteofibroma": 0.0,
+                  "osteosarcoma": 0.0,
+                  "other benign bone tumor": 0.0,
+                  "other malignant bone tumor": 0.0,
+                  "simple bone cyst": 0.0,
+                  "synovial osteochondroma": 0.0
+                },
+                "ci95_vs_image_only": {
+                  "accuracy": [
+                    -0.10228244901486348,
+                    -0.016659836065573804
+                  ],
+                  "balanced_accuracy": [
+                    -0.07126644272797236,
+                    -0.030834610438546954
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "accuracy": -0.057471264367816105,
+                  "balanced_accuracy": -0.049259741113082345
+                }
+              }
+            }
+          },
+          "lambda_chosen_on_val": {
+            "image + data prior (age + sex)": 1.0,
+            "image + data prior (site)": 0.5,
+            "image + data prior (age + sex + site + region + view)": 0.5,
+            "image + KG prior (age, site edges)": 1.0
+          }
+        },
+        "malignancy": {
+          "model_val": {
+            "n": 134,
+            "positives": 12,
+            "methods": {
+              "image only (plain question)": {
+                "auprc": 0.682753939446317,
+                "auroc": 0.8497267759562842
+              },
+              "wording: age, sex in the question": {
+                "auprc": 0.7028524224002949,
+                "auroc": 0.8551912568306012,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.07203509708079035,
+                    0.17623576604554844
+                  ],
+                  "auroc": [
+                    -0.01739690114292459,
+                    0.03733847758081343
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.02009848295397787,
+                  "auroc": 0.005464480874316946
+                }
+              },
+              "wording: age, sex, site in the question": {
+                "auprc": 0.2950662207112155,
+                "auroc": 0.8510928961748634,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.6470944590468584,
+                    0.015185722937823776
+                  ],
+                  "auroc": [
+                    -0.12174239947695333,
+                    0.18801400759734102
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.3876877187351015,
+                  "auroc": 0.001366120218579181
+                }
+              },
+              "image + data prior (age + sex)": {
+                "auprc": 0.682753939446317,
+                "auroc": 0.8497267759562842,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0,
+                    0.0
+                  ],
+                  "auroc": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.0,
+                  "auroc": 0.0
+                }
+              },
+              "metadata only (age + sex)": {
+                "auprc": 0.09307002193295327,
+                "auroc": 0.43852459016393447,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.8574049914692283,
+                    -0.16937114109816784
+                  ],
+                  "auroc": [
+                    -0.7081675170068027,
+                    -0.06392506392468779
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.5896839175133637,
+                  "auroc": -0.41120218579234974
+                }
+              },
+              "image + data prior (site)": {
+                "auprc": 0.7132074928625789,
+                "auroc": 0.8524590163934426,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.0009594036202558608,
+                    0.12295216143257824
+                  ],
+                  "auroc": [
+                    -0.014032206632653093,
+                    0.018602138666330186
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.03045355341626188,
+                  "auroc": 0.002732240437158362
+                }
+              },
+              "metadata only (site)": {
+                "auprc": 0.15820457367532562,
+                "auroc": 0.7390710382513661,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.7735445314489432,
+                    -0.14444654110331318
+                  ],
+                  "auroc": [
+                    -0.28557370495961176,
+                    0.12029828444936315
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.5245493657709914,
+                  "auroc": -0.1106557377049181
+                }
+              },
+              "image + data prior (age + sex + site + region + view)": {
+                "auprc": 0.682753939446317,
+                "auroc": 0.8497267759562842,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0,
+                    0.0
+                  ],
+                  "auroc": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.0,
+                  "auroc": 0.0
+                }
+              },
+              "metadata only (age + sex + site + region + view)": {
+                "auprc": 0.1435048816100916,
+                "auroc": 0.7015027322404372,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.801774742177346,
+                    -0.1270633622407391
+                  ],
+                  "auroc": [
+                    -0.3433379642179452,
+                    0.08414138681184151
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.5392490578362255,
+                  "auroc": -0.14822404371584696
+                }
+              },
+              "proposal flag only": {
+                "auprc": 0.11071081374735518,
+                "auroc": 0.6010928961748634,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.8353205391351943,
+                    -0.1903301403247319
+                  ],
+                  "auroc": [
+                    -0.33086896929824566,
+                    -0.14097479564802312
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.5720431256989619,
+                  "auroc": -0.24863387978142082
+                }
+              }
+            }
+          },
+          "test": {
+            "n": 791,
+            "positives": 153,
+            "methods": {
+              "image only (plain question)": {
+                "auprc": 0.49051098096146595,
+                "auroc": 0.6966316307087097
+              },
+              "wording: age, sex in the question": {
+                "auprc": 0.44926481135792373,
+                "auroc": 0.7002991374188129,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.07756503915898758,
+                    -0.007130578443372676
+                  ],
+                  "auroc": [
+                    -0.016565633854731643,
+                    0.02497306822855527
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.041246169603542215,
+                  "auroc": 0.0036675067101031855
+                }
+              },
+              "wording: age, sex, site in the question": {
+                "auprc": 0.2437241014036084,
+                "auroc": 0.6315794865490606,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.3114896469994147,
+                    -0.17344217841353957
+                  ],
+                  "auroc": [
+                    -0.10716972091573512,
+                    -0.0207213670303399
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.24678687955785755,
+                  "auroc": -0.0650521441596491
+                }
+              },
+              "image + data prior (age + sex)": {
+                "auprc": 0.49051098096146595,
+                "auroc": 0.6966316307087097,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0,
+                    0.0
+                  ],
+                  "auroc": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.0,
+                  "auroc": 0.0
+                }
+              },
+              "metadata only (age + sex)": {
+                "auprc": 0.21819640004843677,
+                "auroc": 0.5402145184092446,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.3602512459728062,
+                    -0.17285800208152263
+                  ],
+                  "auroc": [
+                    -0.2636205904743994,
+                    -0.047580262977964964
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.2723145809130292,
+                  "auroc": -0.1564171122994651
+                }
+              },
+              "image + data prior (site)": {
+                "auprc": 0.5007231593449071,
+                "auroc": 0.7126744114573729,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.002208820944854861,
+                    0.022940003687963097
+                  ],
+                  "auroc": [
+                    0.009689646207905417,
+                    0.023053244118080938
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.010212178383441128,
+                  "auroc": 0.016042780748663166
+                }
+              },
+              "metadata only (site)": {
+                "auprc": 0.2668074472281984,
+                "auroc": 0.665022435306411,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.30114886618306747,
+                    -0.13822854430004497
+                  ],
+                  "auroc": [
+                    -0.10320730417155739,
+                    0.043962539182615994
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.22370353373326757,
+                  "auroc": -0.03160919540229867
+                }
+              },
+              "image + data prior (age + sex + site + region + view)": {
+                "auprc": 0.49051098096146595,
+                "auroc": 0.6966316307087097,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0,
+                    0.0
+                  ],
+                  "auroc": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.0,
+                  "auroc": 0.0
+                }
+              },
+              "metadata only (age + sex + site + region + view)": {
+                "auprc": 0.30563155674784215,
+                "auroc": 0.6824482143954762,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.27826233394426525,
+                    -0.08007321645457276
+                  ],
+                  "auroc": [
+                    -0.09850336522118805,
+                    0.06773195664708821
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.1848794242136238,
+                  "auroc": -0.014183416313233499
+                }
+              },
+              "proposal flag only": {
+                "auprc": 0.1875370976614677,
+                "auroc": 0.480299956973385,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.37774742635407843,
+                    -0.22483313673793684
+                  ],
+                  "auroc": [
+                    -0.2545602863564708,
+                    -0.17585514776725888
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.30297388329999825,
+                  "auroc": -0.2163316737353247
+                }
+              }
+            }
+          },
+          "external": {
+            "n": 522,
+            "positives": 107,
+            "methods": {
+              "image only (plain question)": {
+                "auprc": 0.4347152290480683,
+                "auroc": 0.6143001914198851
+              },
+              "wording: age, sex in the question": {
+                "auprc": 0.3930731616446654,
+                "auroc": 0.6068460758923544,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.08688086915268439,
+                    0.0012512279418873402
+                  ],
+                  "auroc": [
+                    -0.0317199818121471,
+                    0.01884289958712488
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.04164206740340293,
+                  "auroc": -0.007454115527530725
+                }
+              },
+              "wording: age, sex, site in the question": {
+                "auprc": 0.21121539539632522,
+                "auroc": 0.5410651953608828,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.3001188594047803,
+                    -0.1290612883755839
+                  ],
+                  "auroc": [
+                    -0.12359378431818525,
+                    -0.020620361227859058
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.22349983365174309,
+                  "auroc": -0.0732349960590023
+                }
+              },
+              "image + data prior (age + sex)": {
+                "auprc": 0.4347152290480683,
+                "auroc": 0.6143001914198851,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0,
+                    0.0
+                  ],
+                  "auroc": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.0,
+                  "auroc": 0.0
+                }
+              },
+              "metadata only (age + sex)": {
+                "auprc": 0.2535712917790462,
+                "auroc": 0.5718725368764778,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.29265614693772923,
+                    -0.05301248838835437
+                  ],
+                  "auroc": [
+                    -0.17477554859068914,
+                    0.09503547809001991
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.18114393726902212,
+                  "auroc": -0.042427654543407356
+                }
+              },
+              "image + data prior (site)": {
+                "auprc": 0.4381181559293549,
+                "auroc": 0.6274969035018578,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.01459781163337804,
+                    0.018279223229674416
+                  ],
+                  "auroc": [
+                    0.005770360339511557,
+                    0.021596656843199266
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.003402926881286572,
+                  "auroc": 0.013196712081972706
+                }
+              },
+              "metadata only (site)": {
+                "auprc": 0.2536194158637281,
+                "auroc": 0.6197162481702511,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.2762866728510594,
+                    -0.07966727299537553
+                  ],
+                  "auroc": [
+                    -0.09238021540322335,
+                    0.09766857857446927
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.1810958131843402,
+                  "auroc": 0.0054160567503659385
+                }
+              },
+              "image + data prior (age + sex + site + region + view)": {
+                "auprc": 0.4347152290480683,
+                "auroc": 0.6143001914198851,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0,
+                    0.0
+                  ],
+                  "auroc": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.0,
+                  "auroc": 0.0
+                }
+              },
+              "metadata only (age + sex + site + region + view)": {
+                "auprc": 0.31353212396176094,
+                "auroc": 0.641763314942011,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.23505224602788805,
+                    0.005708419510791759
+                  ],
+                  "auroc": [
+                    -0.07521344604967095,
+                    0.1318818908699546
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.12118310508630736,
+                  "auroc": 0.027463123522125876
+                }
+              },
+              "proposal flag only": {
+                "auprc": 0.19256431135875898,
+                "auroc": 0.4581353451187929,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.3330423328534516,
+                    -0.14672647734578848
+                  ],
+                  "auroc": [
+                    -0.20875992424565298,
+                    -0.09924745703982923
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.24215091768930933,
+                  "auroc": -0.15616484630109223
+                }
+              }
+            }
+          },
+          "lambda_chosen_on_val": {
+            "image + data prior (age + sex)": 0.0,
+            "image + data prior (site)": 0.25,
+            "image + data prior (age + sex + site + region + view)": 0.0
+          }
+        },
+        "tumor": {
+          "model_val": {
+            "n": 293,
+            "positives": 134,
+            "methods": {
+              "image only (plain question)": {
+                "auprc": 0.8263376264276316,
+                "auroc": 0.847320003754811
+              },
+              "wording: age, sex in the question": {
+                "auprc": 0.830529568595046,
+                "auroc": 0.8435651929034075,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.019174507783873734,
+                    0.028723259895572062
+                  ],
+                  "auroc": [
+                    -0.019736642464002967,
+                    0.010842047008777961
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.004191942167414364,
+                  "auroc": -0.0037548108514035006
+                }
+              },
+              "image + data prior (age + sex)": {
+                "auprc": 0.8515729520193518,
+                "auroc": 0.8581150849525955,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.006089114754963635,
+                    0.06008262027339197
+                  ],
+                  "auroc": [
+                    -0.010369749417189966,
+                    0.031683137069820115
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.025235325591720148,
+                  "auroc": 0.010795081197784495
+                }
+              },
+              "metadata only (age + sex)": {
+                "auprc": 0.6022420270586888,
+                "auroc": 0.6757486154134986,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.3361523993411249,
+                    -0.08797922712242674
+                  ],
+                  "auroc": [
+                    -0.28751508791405345,
+                    -0.05883725452070797
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.22409559936894285,
+                  "auroc": -0.17157138834131236
+                }
+              },
+              "image + data prior (age + sex + region + view)": {
+                "auprc": 0.8622612544470111,
+                "auroc": 0.8619637660752839,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0066201121198246286,
+                    0.06943029217331076
+                  ],
+                  "auroc": [
+                    -0.009934779694703943,
+                    0.038319838427701335
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.03592362801937943,
+                  "auroc": 0.01464376232047293
+                }
+              },
+              "metadata only (age + sex + region + view)": {
+                "auprc": 0.6322856913946967,
+                "auroc": 0.6781657748990896,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.32034681659160846,
+                    -0.057849237846589956
+                  ],
+                  "auroc": [
+                    -0.28040059414943147,
+                    -0.06270476532269167
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.19405193503293494,
+                  "auroc": -0.1691542288557214
+                }
+              },
+              "proposal flag only": {
+                "auprc": 0.7141847977538527,
+                "auroc": 0.7774570543508871,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.15753921068789634,
+                    -0.06994798964807726
+                  ],
+                  "auroc": [
+                    -0.11162785490371707,
+                    -0.03202430855867803
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.11215282867377896,
+                  "auroc": -0.0698629494039239
+                }
+              }
+            }
+          },
+          "test": {
+            "n": 1395,
+            "positives": 791,
+            "methods": {
+              "image only (plain question)": {
+                "auprc": 0.8819210486806787,
+                "auroc": 0.8635696703811924
+              },
+              "wording: age, sex in the question": {
+                "auprc": 0.8812224247329699,
+                "auroc": 0.8646978424494101,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.014874145387822751,
+                    0.012550472677806325
+                  ],
+                  "auroc": [
+                    -0.005084772029730342,
+                    0.007201617451287515
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.0006986239477088096,
+                  "auroc": 0.0011281720682176921
+                }
+              },
+              "image + data prior (age + sex)": {
+                "auprc": 0.8968592314034398,
+                "auroc": 0.8701984661883273,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.0017905414621320085,
+                    0.03410019433892436
+                  ],
+                  "auroc": [
+                    -0.0023341920897046145,
+                    0.01530342324665899
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.01493818272276115,
+                  "auroc": 0.006628795807134935
+                }
+              },
+              "metadata only (age + sex)": {
+                "auprc": 0.6790184111695932,
+                "auroc": 0.6257461843085708,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.26114901441014765,
+                    -0.14440566163240012
+                  ],
+                  "auroc": [
+                    -0.29040844397050947,
+                    -0.18436443144733072
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.2029026375110855,
+                  "auroc": -0.2378234860726216
+                }
+              },
+              "image + data prior (age + sex + region + view)": {
+                "auprc": 0.9003632807141242,
+                "auroc": 0.8724600430337991,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    0.0015000750784464447,
+                    0.035287010252931676
+                  ],
+                  "auroc": [
+                    9.463334146396793e-05,
+                    0.017052359317803276
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.018442232033445527,
+                  "auroc": 0.008890372652606726
+                }
+              },
+              "metadata only (age + sex + region + view)": {
+                "auprc": 0.7097326582203715,
+                "auroc": 0.6714381996131983,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.2254303327122764,
+                    -0.11603099826541084
+                  ],
+                  "auroc": [
+                    -0.23819510102615268,
+                    -0.14343317518522672
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.1721883904603072,
+                  "auroc": -0.19213147076799408
+                }
+              },
+              "proposal flag only": {
+                "auprc": 0.8126408049660059,
+                "auroc": 0.8182041761204276,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.08915549407762206,
+                    -0.04968527544991746
+                  ],
+                  "auroc": [
+                    -0.060094971908369536,
+                    -0.030562699004673264
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.06928024371467278,
+                  "auroc": -0.04536549426076475
+                }
+              }
+            }
+          },
+          "external": {
+            "n": 808,
+            "positives": 522,
+            "methods": {
+              "image only (plain question)": {
+                "auprc": 0.8850439172899667,
+                "auroc": 0.8125619591136833
+              },
+              "wording: age, sex in the question": {
+                "auprc": 0.8803877584102844,
+                "auroc": 0.8079401441470406,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.02153634552824366,
+                    0.011574112013782735
+                  ],
+                  "auroc": [
+                    -0.016774080493525186,
+                    0.0066822079412823246
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.004656158879682293,
+                  "auroc": -0.004621814966642712
+                }
+              },
+              "image + data prior (age + sex)": {
+                "auprc": 0.8980813566821961,
+                "auroc": 0.8252217131527477,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.005968751838603242,
+                    0.036249666024244655
+                  ],
+                  "auroc": [
+                    -0.0008575340592747088,
+                    0.026923037166473467
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.013037439392229455,
+                  "auroc": 0.012659754039064386
+                }
+              },
+              "metadata only (age + sex)": {
+                "auprc": 0.7454971071895441,
+                "auroc": 0.6224111137904241,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.202782797545909,
+                    -0.08058739325350832
+                  ],
+                  "auroc": [
+                    -0.2613077986641499,
+                    -0.12013881186217604
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.13954681010042258,
+                  "auroc": -0.1901508453232592
+                }
+              },
+              "image + data prior (age + sex + region + view)": {
+                "auprc": 0.9016887041863713,
+                "auroc": 0.8283431128258715,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.0016267773779215205,
+                    0.036309073144775904
+                  ],
+                  "auroc": [
+                    0.0018618090596330184,
+                    0.029614966857129808
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": 0.016644786896404584,
+                  "auroc": 0.015781153712188134
+                }
+              },
+              "metadata only (age + sex + region + view)": {
+                "auprc": 0.7624566623244219,
+                "auroc": 0.6656585751413336,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.1880404100198205,
+                    -0.06002533153093105
+                  ],
+                  "auroc": [
+                    -0.21683110187784738,
+                    -0.0821417170661268
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.12258725496554479,
+                  "auroc": -0.1469033839723497
+                }
+              },
+              "proposal flag only": {
+                "auprc": 0.8305742567216159,
+                "auroc": 0.7910604720949549,
+                "ci95_vs_image_only": {
+                  "auprc": [
+                    -0.07751716388483748,
+                    -0.03356896519792859
+                  ],
+                  "auroc": [
+                    -0.04310951953556734,
+                    -0.00034245244563851544
+                  ]
+                },
+                "diff_vs_image_only": {
+                  "auprc": -0.054469660568350786,
+                  "auroc": -0.02150148701872845
+                }
+              }
+            }
+          },
+          "lambda_chosen_on_val": {
+            "image + data prior (age + sex)": 0.75,
+            "image + data prior (age + sex + region + view)": 0.75
+          }
+        }
+      },
+      "fracatlas": {
+        "n": 803,
+        "positives": 143,
+        "lambda_chosen_on_calibration": {
+          "region + view": 0.0,
+          "region + view + hardware": 0.0,
+          "hardware": 1.0
+        },
+        "methods": {
+          "image only": {
+            "auprc": 0.8631485155665428,
+            "auroc": 0.9407183725365543
+          },
+          "image + data prior (region + view)": {
+            "auprc": 0.8631485155665428,
+            "auroc": 0.9407183725365543,
+            "ci95_vs_image_only": {
+              "auprc": [
+                0.0,
+                0.0
+              ],
+              "auroc": [
+                0.0,
+                0.0
+              ]
+            },
+            "diff_vs_image_only": {
+              "auprc": 0.0,
+              "auroc": 0.0
+            }
+          },
+          "metadata only (region + view)": {
+            "auprc": 0.31174816427425195,
+            "auroc": 0.7030250052977325,
+            "ci95_vs_image_only": {
+              "auprc": [
+                -0.6199679603260964,
+                -0.4713580531651087
+              ],
+              "auroc": [
+                -0.29055902352721524,
+                -0.19161262977609833
+              ]
+            },
+            "diff_vs_image_only": {
+              "auprc": -0.5514003512922909,
+              "auroc": -0.23769336723882184
+            }
+          },
+          "image + data prior (region + view + hardware)": {
+            "auprc": 0.8631485155665428,
+            "auroc": 0.9407183725365543,
+            "ci95_vs_image_only": {
+              "auprc": [
+                0.0,
+                0.0
+              ],
+              "auroc": [
+                0.0,
+                0.0
+              ]
+            },
+            "diff_vs_image_only": {
+              "auprc": 0.0,
+              "auroc": 0.0
+            }
+          },
+          "metadata only (region + view + hardware)": {
+            "auprc": 0.4206269926281814,
+            "auroc": 0.7423076923076923,
+            "ci95_vs_image_only": {
+              "auprc": [
+                -0.5142687898412498,
+                -0.3684589007382195
+              ],
+              "auroc": [
+                -0.24717656590308856,
+                -0.1544674637496534
+              ]
+            },
+            "diff_vs_image_only": {
+              "auprc": -0.44252152293836144,
+              "auroc": -0.198410680228862
+            }
+          },
+          "image + data prior (hardware)": {
+            "auprc": 0.863381615799643,
+            "auroc": 0.9407289680016954,
+            "ci95_vs_image_only": {
+              "auprc": [
+                -1.1102230246251565e-16,
+                0.0012536857928804666
+              ],
+              "auroc": [
+                -1.1102230246251565e-16,
+                6.189459376426676e-05
+              ]
+            },
+            "diff_vs_image_only": {
+              "auprc": 0.0002331002331001919,
+              "auroc": 1.0595465141038929e-05
+            }
+          },
+          "metadata only (hardware)": {
+            "auprc": 0.2585496695085736,
+            "auroc": 0.548951048951049,
+            "ci95_vs_image_only": {
+              "auprc": [
+                -0.6632166974309064,
+                -0.546396997594518
+              ],
+              "auroc": [
+                -0.4225734826744404,
+                -0.3571967874594274
+              ]
+            },
+            "diff_vs_image_only": {
+              "auprc": -0.6045988460579692,
+              "auroc": -0.39176732358550537
+            }
+          }
+        }
+      }
+    }
+  }
+}
