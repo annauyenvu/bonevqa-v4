@@ -1,0 +1,59 @@
+{
+  "role": "test",
+  "fold": "3",
+  "n": 802,
+  "fractured": 143,
+  "components": 784,
+  "reference": "JF_v4cf_yolojoint_btxrd_r0.02",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261114,
+    "unit": "component"
+  },
+  "arms": {
+    "JF_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": 0.8201143347050802,
+      "auroc": 0.912550272186084,
+      "sens@0.5": 0.7342657342657343,
+      "spec@0.5": 0.9514415781487102,
+      "m_rate_fractured": 0.6643356643356644,
+      "m_rate_nonfractured": 0.021244309559939303,
+      "sens@0.5_m1": 0.9789473684210527,
+      "sens@0.5_m0": 0.25,
+      "n_pos_m0": 48,
+      "proposals_file": "/Users/uyen/Downloads/BONEVQA/v4_grounded_next/runs/crossfit_yolo_joint_sweep/r0.02/fold_3/proposals_fold3.json",
+      "checkpoint_sha256": "1cecc9ff889e93ed5a091d4c3409fe54d52ce58d0748208ddb9e9aea7e3f3b89"
+    },
+    "JF_s43_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": 0.8235900739668449,
+      "auroc": 0.9102794019334232,
+      "sens@0.5": 0.7342657342657343,
+      "spec@0.5": 0.9499241274658573,
+      "m_rate_fractured": 0.6643356643356644,
+      "m_rate_nonfractured": 0.021244309559939303,
+      "sens@0.5_m1": 0.9789473684210527,
+      "sens@0.5_m0": 0.25,
+      "n_pos_m0": 48,
+      "proposals_file": "/Users/uyen/Downloads/BONEVQA/v4_grounded_next/runs/crossfit_yolo_joint_sweep/r0.02/fold_3/proposals_fold3.json",
+      "checkpoint_sha256": "260cd8a17d41fd8eeab67a3edc5cfd917ff147ec7993906f85e22abf35a41216"
+    }
+  },
+  "diff_vs_reference": {
+    "JF_s43_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": {
+        "diff": 0.0034757392617646987,
+        "ci95": [
+          -0.0053,
+          0.0129
+        ]
+      },
+      "auroc": {
+        "diff": -0.002270870252660817,
+        "ci95": [
+          -0.0094,
+          0.005
+        ]
+      }
+    }
+  }
+}

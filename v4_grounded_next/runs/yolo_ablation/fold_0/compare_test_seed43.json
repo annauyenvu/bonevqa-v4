@@ -1,0 +1,88 @@
+{
+  "role": "test",
+  "fold": "0",
+  "n": 803,
+  "fractured": 143,
+  "components": 783,
+  "reference": "A_v4_sealed_frcnn",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261114,
+    "unit": "component"
+  },
+  "arms": {
+    "A_v4_sealed_frcnn": {
+      "auprc": 0.7398607592904637,
+      "auroc": 0.8993642720915449,
+      "sens@0.5": 0.6363636363636364,
+      "spec@0.5": 0.9409090909090909,
+      "m_rate_fractured": 0.8461538461538461,
+      "m_rate_nonfractured": 0.32272727272727275,
+      "sens@0.5_m1": 0.7024793388429752,
+      "sens@0.5_m0": 0.2727272727272727,
+      "n_pos_m0": 22,
+      "proposals_file": null,
+      "checkpoint_sha256": "bbcc7d494aae1a5b01377bb7684c0c31d677aa0eb71a237f96d3390e8daae356"
+    },
+    "JF_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": 0.8631485155665428,
+      "auroc": 0.9407183725365543,
+      "sens@0.5": 0.7832167832167832,
+      "spec@0.5": 0.9727272727272728,
+      "m_rate_fractured": 0.6783216783216783,
+      "m_rate_nonfractured": 0.015151515151515152,
+      "sens@0.5_m1": 0.979381443298969,
+      "sens@0.5_m0": 0.3695652173913043,
+      "n_pos_m0": 46,
+      "proposals_file": "/Users/uyen/Downloads/BONEVQA/v4_grounded_next/runs/crossfit_yolo_joint_sweep/r0.02/fold_0/proposals_fold0.json",
+      "checkpoint_sha256": "3b2081b1701214e88fd110eb2243422c5929081fa71f1d725630197c1fc0401d"
+    },
+    "JF_s43_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": 0.8616579023839412,
+      "auroc": 0.9404534859080314,
+      "sens@0.5": 0.7832167832167832,
+      "spec@0.5": 0.9681818181818181,
+      "m_rate_fractured": 0.6783216783216783,
+      "m_rate_nonfractured": 0.015151515151515152,
+      "sens@0.5_m1": 0.9690721649484536,
+      "sens@0.5_m0": 0.391304347826087,
+      "n_pos_m0": 46,
+      "proposals_file": "/Users/uyen/Downloads/BONEVQA/v4_grounded_next/runs/crossfit_yolo_joint_sweep/r0.02/fold_0/proposals_fold0.json",
+      "checkpoint_sha256": "3290d772477843bc3dbe4702ad3b788ddd21d37a8f642b7434e3c6c50dafd186"
+    }
+  },
+  "diff_vs_reference": {
+    "JF_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": {
+        "diff": 0.12328775627607913,
+        "ci95": [
+          0.0763,
+          0.1743
+        ]
+      },
+      "auroc": {
+        "diff": 0.04135410044500942,
+        "ci95": [
+          0.0225,
+          0.0641
+        ]
+      }
+    },
+    "JF_s43_v4cf_yolojoint_btxrd_r0.02": {
+      "auprc": {
+        "diff": 0.12179714309347756,
+        "ci95": [
+          0.074,
+          0.173
+        ]
+      },
+      "auroc": {
+        "diff": 0.04108921381648645,
+        "ci95": [
+          0.0221,
+          0.064
+        ]
+      }
+    }
+  }
+}

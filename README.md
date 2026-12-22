@@ -141,6 +141,34 @@ Added for the revised M.S. thesis (18 December 2026). Run from the repository ro
 
 `detector_vs_vqa.py` also reads the stored JF runs with relocated and random boxes (`yolo_ablation/fold_<f>/JF_*_{oracleloc,placebo}_test.json`); the revised thesis does not report those rows. The case figures of the thesis are drawn by `hinh_ca_minh_hoa.py` and `hinh_ca_tri_thuc.py` from the public images and are not stored here. The physicians' individual review files are not included.
 
+## Shortened thesis (22 December 2026)
+
+The shortened thesis uses one system name, **BoneVQA**. The files in this repository keep the internal names of the experiments:
+
+| Name in the thesis | Name in the files |
+|---|---|
+| Baseline (no region prompt) | `B` |
+| + Region prompt (Faster R-CNN) | `V4`, `local_real_noaux`, `A_v4_sealed_frcnn` |
+| + Cross-fitting | `B_v4cf_frcnn` |
+| + Two-class YOLOv8s | `D2_v4cf_yolojoint` |
+| + Joint training with BTXRD | `J_v4cf_yolojoint_btxrd` |
+| **BoneVQA** (+ separate proposal thresholds) | `JF_v4cf_yolojoint_btxrd_r0.02` |
+| BoneVQA, training seed 43 | `JF_s43_v4cf_yolojoint_btxrd_r0.02` |
+| BoneVQA with cross-fitted BTXRD lesion proposals, fold 0 | `JFcf_v4cf_yolojoint_btxrd_r0.02` |
+
+New results. Run from the repository root after `python tools/relocate.py`. `$PY` is the Python set by `source v4_grounded_next/env.sh`. Rows marked *CPU* read only stored files and were rerun on a clean copy of this repository with byte-identical output (`btcf_report` rebuilds the report from the stored paired comparisons).
+
+| Result (thesis table) | Stored files | Command |
+|---|---|---|
+| Mean of the five folds and per-fold paired bootstrap CIs of every ladder step, both training seeds (Tables 4.5, 4.9, 4.11) | `thesis_jf/rutgon_20261222/analysis/per_fold_ci.json` | *CPU* `python thesis_jf/rutgon_20261222/analysis/per_fold_ci.py` |
+| BoneVQA with training seed 43, five folds, FracAtlas and BTXRD (Tables 4.11, 4.15) | `v4_grounded_next/runs/yolo_ablation/fold_<f>/JF_s43_*`, `compare_test_seed43*.json`; `runs/joint/fold_<f>/JF_s43_*`; `runs/joint_pooled/fold_<f>/JF_s43_*`, `compare_btxrd_test_JF_s43_vs_JF.json` | `yolo_pilot/code/lane_seed43.sh`, `lane_seed43_btxrd.sh` (need images and weights) |
+| Cross-fitting of the BTXRD lesion proposals as well, fold 0 (Table 4.18): three inner detectors `cfjx<k>` that never see the BTXRD or FracAtlas training images they label | `v4_grounded_next/runs/crossfit_yolo_joint_btcf/` (proposals, `report_fold0.{json,md}`); `yolo_pilot/datasets/fa_fold0/cfbt/` (inner splits); `yolo_pilot/runs/pred/cfjx*.json`; `JFcf_*` prediction files | `yolo_pilot/code/lane_btcf_fold0.sh` (needs images and weights); report: *CPU* `cd v4_grounded_next && $PY -m scripts.btcf_report` |
+| Confidence layer with and without the detector score, five folds (Table 4.12) | `thesis_jf/rutgon_20261222/analysis/trust_ci.json` | *CPU* `$PY thesis_jf/rutgon_20261222/analysis/trust_ci.py` |
+| Fine-tuned Qwen2.5-VL-3B (LoRA) and zero-shot VLMs against BoneVQA on fold 0 (Table 4.23) | `v4_grounded_next/runs/vlm_lora/qwen25vl3b/test.jsonl` (score of every image–question pair), `compare_fold0.{json,md}` | `v4_grounded_next/scripts/vlm_lora_pack.py`, `vlm_lora_colab.py` (need images and a GPU); *CPU* `$PY v4_grounded_next/scripts/vlm_lora_compare.py` (first run `scripts.pooled_btxrd_test`, which rebuilds `joint_pooled/btxrd_vqa/`) |
+| Sensitivity to the input image: eight transformations, 4,013 test images, detector and VQA model rerun on every transformed image (Table 4.24) | `thesis_jf/rutgon_20261222/analysis/input/` (`boxes_f<f>_<condition>.json`, `pred_f<f>_<condition>.json`), `input_ci.json` | `input_run.sh` (needs images and weights); *CPU* `python thesis_jf/rutgon_20261222/analysis/input_ci.py` |
+
+The five-fold BoneVQA results use cross-fitted fracture proposals and the main detector's lesion proposals for the BTXRD training images; the `JFcf` run tests cross-fitting on both sources on fold 0. The LoRA run of LLaVA-Med v1.5 7B is not finished and its predictions are not included yet. In the published copies of seven scripts, comments that only recorded scheduling notes were shortened; the code is unchanged.
+
 ## Retrain from scratch
 
 Retraining requires the images and the initial checkpoints:

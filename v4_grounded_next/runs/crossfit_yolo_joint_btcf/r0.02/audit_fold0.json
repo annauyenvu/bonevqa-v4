@@ -1,0 +1,82 @@
+{
+  "level": "0.02",
+  "inner_prefix": "cfjx",
+  "fracatlas": {
+    "thresholds": {
+      "outer": 0.2263493835926056,
+      "inner0": 0.35570067167282104,
+      "inner1": 0.22828470170497894,
+      "inner2": 0.6175117492675781
+    },
+    "old_thresholds": {
+      "outer": 0.2263493835926056,
+      "inner0": 0.434520959854126,
+      "inner1": 0.2132255733013153,
+      "inner2": 0.6625241041183472
+    },
+    "train_cf_new": {
+      "images": 2568,
+      "positive": 458,
+      "box_rate_positive": 0.5043668122270742,
+      "box_rate_negative": 0.01848341232227488,
+      "mean_boxes_negative": 0.01943127962085308
+    },
+    "train_cf_old": {
+      "images": 2568,
+      "positive": 458,
+      "box_rate_positive": 0.5043668122270742,
+      "box_rate_negative": 0.021800947867298578,
+      "mean_boxes_negative": 0.02227488151658768
+    },
+    "model_val_outer": {
+      "images": 321,
+      "positive": 57,
+      "box_rate_positive": 0.631578947368421,
+      "box_rate_negative": 0.01893939393939394,
+      "mean_boxes_negative": 0.01893939393939394
+    }
+  },
+  "btxrd": {
+    "thresholds": {
+      "outer": 0.3881746828556061,
+      "inner0": 0.44469332695007324,
+      "inner1": 0.4526921212673187,
+      "inner2": 0.3754187822341919
+    },
+    "train_cf": {
+      "images": 2058,
+      "positive": 942,
+      "box_rate_positive": 0.44798301486199577,
+      "box_rate_negative": 0.023297491039426525,
+      "mean_boxes_negative": 0.023297491039426525
+    },
+    "train_insample": {
+      "images": 2058,
+      "positive": 942,
+      "box_rate_positive": 0.8131634819532909,
+      "box_rate_negative": 0.0062724014336917565,
+      "mean_boxes_negative": 0.0062724014336917565
+    },
+    "val": {
+      "images": 293,
+      "positive": 134,
+      "box_rate_positive": 0.4925373134328358,
+      "box_rate_negative": 0.018867924528301886,
+      "mean_boxes_negative": 0.018867924528301886
+    },
+    "test": {
+      "images": 587,
+      "positive": 269,
+      "box_rate_positive": 0.5947955390334573,
+      "box_rate_negative": 0.018867924528301886,
+      "mean_boxes_negative": 0.018867924528301886
+    },
+    "external": {
+      "images": 808,
+      "positive": 522,
+      "box_rate_positive": 0.5593869731800766,
+      "box_rate_negative": 0.06293706293706294,
+      "mean_boxes_negative": 0.06993006993006994
+    }
+  }
+}
