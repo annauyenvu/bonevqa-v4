@@ -8,7 +8,7 @@ reported numbers. Run this once after cloning:
     python tools/relocate.py --check    # only count the files that would change
 
 Only text files (.py, .sh, .yaml, .yml, .json, .md, .txt) under refactor_v2/, exp4_multiseed/,
-mandatory_experiments_20261011/, v4_grounded_next/, yolo_pilot/, paper_jf/ and thesis_jf/, plus the
+mandatory_experiments_20261011/, v4_grounded_next/, yolo_pilot/, paper_jf/, paper_access/ and thesis_jf/, plus the
 demo launcher demo.sh, are touched. Use git to see or revert the changes.
 """
 import argparse
@@ -16,7 +16,7 @@ from pathlib import Path
 
 OLD = "/Users/uyen/Downloads/BONEVQA"
 SUFFIXES = {".py", ".sh", ".yaml", ".yml", ".json", ".md", ".txt"}
-DIRS = ("refactor_v2", "exp4_multiseed", "mandatory_experiments_20261011", "v4_grounded_next", "yolo_pilot", "paper_jf", "thesis_jf")
+DIRS = ("refactor_v2", "exp4_multiseed", "mandatory_experiments_20261011", "v4_grounded_next", "yolo_pilot", "paper_jf", "paper_access", "thesis_jf")
 FILES = ("demo.sh",)
 
 

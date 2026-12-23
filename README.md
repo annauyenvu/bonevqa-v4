@@ -167,7 +167,30 @@ New results. Run from the repository root after `python tools/relocate.py`. `$PY
 | Fine-tuned Qwen2.5-VL-3B (LoRA) and zero-shot VLMs against BoneVQA on fold 0 (Table 4.23) | `v4_grounded_next/runs/vlm_lora/qwen25vl3b/test.jsonl` (score of every image–question pair), `compare_fold0.{json,md}` | `v4_grounded_next/scripts/vlm_lora_pack.py`, `vlm_lora_colab.py` (need images and a GPU); *CPU* `$PY v4_grounded_next/scripts/vlm_lora_compare.py` (first run `scripts.pooled_btxrd_test`, which rebuilds `joint_pooled/btxrd_vqa/`) |
 | Sensitivity to the input image: eight transformations, 4,013 test images, detector and VQA model rerun on every transformed image (Table 4.24) | `thesis_jf/rutgon_20261222/analysis/input/` (`boxes_f<f>_<condition>.json`, `pred_f<f>_<condition>.json`), `input_ci.json` | `input_run.sh` (needs images and weights); *CPU* `python thesis_jf/rutgon_20261222/analysis/input_ci.py` |
 
-The five-fold BoneVQA results use cross-fitted fracture proposals and the main detector's lesion proposals for the BTXRD training images; the `JFcf` run tests cross-fitting on both sources on fold 0. The LoRA run of LLaVA-Med v1.5 7B is not finished and its predictions are not included yet. In the published copies of seven scripts, comments that only recorded scheduling notes were shortened; the code is unchanged.
+The five-fold BoneVQA results use cross-fitted fracture proposals and the main detector's lesion proposals for the BTXRD training images; the `JFcf` run tests cross-fitting on both sources on fold 0. The LoRA predictions of LLaVA-Med v1.5 7B (two epochs, `VLM_EPOCHS=2`) are in `v4_grounded_next/runs/vlm_lora/llavamed/test.jsonl`. In the published copies of seven scripts, comments that only recorded scheduling notes were shortened; the code is unchanged.
+
+## Journal article: detector cues against regional image evidence (23 December 2026)
+
+Analyses of the article on what a detector region adds to fracture VQA. Same names as in the table above, plus: `S` = detector statistics from all boxes, `Sτ` = the same statistics from only the boxes that BoneVQA receives, `JFctrl_flag` = the flag model (final configuration retrained without region pixels). Run from the repository root after `python tools/relocate.py`, with `PY=yolo_pilot/venv/bin/python` or any Python with numpy, scipy, scikit-learn and matplotlib. Every *CPU* row was rerun on a clean copy of this repository with byte-identical output.
+
+| Result | Stored files (`paper_access/results/`) | Command |
+|---|---|---|
+| Fracture AUPRC of every configuration, development steps, detector alone, both seeds; Holm correction over eight contrasts | `claims.json` | *CPU* `$PY -I paper_access/analysis/claims.py` |
+| Models without detector output, five folds | `claims_models.json` | *CPU* `claims_models.py` |
+| Base + S and Base + Sτ against BoneVQA; the same statistics fused with other models | `stats_same_boxes.json`, `vlm_fusion.json` | *CPU* `stats_same_boxes.py`, `vlm_fusion.py` |
+| Content interventions on the trained model, five folds, two seeds | `content_controls.json`; predictions, protocol and its SHA-256 in `v4_grounded_next/runs/jf_controls/` | `jf_controls/interventions.py` (needs weights and images); *CPU* `content_controls.py` |
+| Flag model retrained in the final configuration, five folds | `flag_folds_01234.json`, `flag_interim.json` (folds 0–2), `flag_folds_0123.json`; predictions `yolo_ablation/fold_<f>/JFctrl_flag_*.json`; amendment in `jf_controls/AMENDMENT_1.md` | `yolo_pilot/code/lane_jfctrl.sh`; *CPU* `flag_interim.py 0,1,2,3,4` |
+| Detector situations, matched operating points, reliability, subgroups | `strata_reliability.json` | *CPU* `strata_reliability.py` |
+| Question types, blank and swapped images, named position; which templates presuppose the label | `qa_location.json`, `qa_audit.json` | *CPU* `qa_location.py`, `qa_audit.py` |
+| GRAZPEDWRI-DX: subgroups, fracture-only detector, class-agnostic boxes | `ext_extra.json`, `ext_agnostic_stats.json`, `grazped_*.json` | *CPU* `ext_extra.py`, `ext_agnostic_stats.py`; `ext_y1.py`, `ext_agnostic_jf.py` need images and weights |
+| MURA normal studies: aggregate results and protocol only; no MURA image, file list or per-image output is redistributed | `paper_jf/results/external_mura.json`, `v4_grounded_next/runs/external_mura/PROTOCOL.md` | `paper_jf/analysis/mura_ext.py`, `mura_analyze.py` (need MURA from its owners) |
+| BTXRD tumor and malignancy questions, five checkpoints on one test set | `btxrd_ci.json` | *CPU* `btxrd_ci.py` |
+| Near-duplicate check across datasets | `dup_check.json` | `dup_check.py` (needs images) |
+| Result figures | `paper_access/figures/` (generated) | *CPU* `figs.py evidence gain mech` |
+
+Protocols, with what was fixed before each prediction run, are stored next to the predictions (`PROTOCOL.md`, `AMENDMENT_1.md`).
+
+`dataset.csv` of FracAtlas and of GRAZPEDWRI-DX (image-level labels, CC BY 4.0) are included unchanged because the scripts read them.
 
 ## Retrain from scratch
 
@@ -186,8 +209,11 @@ Not included: raw radiographs (public datasets above), model checkpoints (`*.pt`
 ## Data and licenses
 
 - Code: MIT License (`LICENSE`).
-- Derived split and QA files, predictions and result files: CC BY 4.0. They are derived from FracAtlas, GRAZPEDWRI-DX and BTXRD (Yao et al., 2025, figshare 10.6084/m9.figshare.27865398), all released under CC BY 4.0; please cite the original datasets.
-- No patient-identifying information is contained in this repository; image identifiers are those of the public datasets.
+- Split and QA files, predictions and result files derived from FracAtlas (Abedeen et al., 2023) and GRAZPEDWRI-DX (Nagy et al., 2022): CC BY 4.0, the license stated by the authors of both datasets.
+- Files derived from BTXRD (Yao et al., 2025, figshare 10.6084/m9.figshare.27865398): provided for non-commercial research only. The data descriptor is published under CC BY-NC-ND 4.0 and does not state a separate license for the data, so check the terms of the dataset before reuse. No BTXRD image is redistributed.
+- MURA is distributed by its owners under their own agreement; only aggregate results are included.
+- Please cite the original datasets.
+- No patient-identifying information is contained in this repository; image identifiers and pseudonymous patient numbers are those of the public datasets.
 
 ## Citation
 
