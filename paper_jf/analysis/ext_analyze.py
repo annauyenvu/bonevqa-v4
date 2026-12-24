@@ -123,8 +123,9 @@ for f in F:
 res["trust"] = {"coverage": float(np.mean(cov)), "acc_all": float(np.mean([((P['JF'][f] >= .5) == (y == 1)).mean() for f in F])),
                 "acc_answered": float(np.mean(acc)), "npv_released_no": float(np.nanmean(npv)), "fx_released_as_no": float(np.mean(miss))}
 # detector boxes at the detector's own display threshold vs GRAZPEDWRI-DX fracture boxes
-G = gt_boxes(ids); det = []
-for f in F:
+HAVE_XML = (GZ / "raw/folder_structure.zip").exists()  # box annotations of the dataset, not included in the repository
+G = gt_boxes(ids) if HAVE_XML else {}; det = []
+for f in F if HAVE_XML else ():
     thr = SUM["detector"][str(f)]["fracatlas"]["own_best_threshold"]
     Y = json.load(open(EXT / f"yolo_fold{f}.json"))["boxes"]; tp = fp = fn = 0; hit = []
     for i in ids:
@@ -140,7 +141,8 @@ for f in F:
             hit.append(any(iou(b, x) >= 0.3 for b in pb for x in g))
     pr = tp / max(tp + fp, 1); rc = tp / max(tp + fn, 1)
     det.append((pr, rc, 2 * pr * rc / max(pr + rc, 1e-9), float(np.mean(hit))))
-res["detector_boxes"] = {"precision": float(np.mean([d[0] for d in det])), "recall": float(np.mean([d[1] for d in det])),
+if not HAVE_XML: print("folder_structure.zip not found: the stored box metrics are kept, everything else is recomputed")
+res["detector_boxes"] = json.load(open(OUT))["detector_boxes"] if not HAVE_XML else {"precision": float(np.mean([d[0] for d in det])), "recall": float(np.mean([d[1] for d in det])),
                          "f1": float(np.mean([d[2] for d in det])), "image_hit_rate": float(np.mean([d[3] for d in det])),
                          "images_with_gt_boxes": int(sum(bool(G[i]) for i in ids))}
 # subgroups

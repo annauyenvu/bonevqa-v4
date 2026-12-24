@@ -60,9 +60,9 @@ The scripts were run with Python 3.11 on macOS (Apple M4 Pro). BoneVQA, its flag
 
 ## Where each result of the article comes from
 
-Run from the repository root after `python tools/relocate.py`, with `PY=yolo_pilot/venv/bin/python` or any Python with numpy, scipy, scikit-learn and matplotlib. Scripts named without a path are in `paper_access/analysis/`, results without a path in `paper_access/results/`. Two kinds of result are marked:
+Run from the repository root after `python tools/relocate.py`, with `PY=python` from the environment above; the *CPU* commands need only numpy, scipy, scikit-learn and matplotlib. Scripts named without a path are in `paper_access/analysis/`, results without a path in `paper_access/results/`. Two kinds of result are marked:
 
-- *CPU*: recomputed from the stored per-image predictions and scripts only. No checkpoint, image or GPU is needed. These commands were rerun on a clean clone of this repository and gave the stored numbers.
+- *CPU*: recomputed from the stored per-image predictions and scripts only. No checkpoint, image or GPU is needed. These commands were rerun on a clean clone of this repository: the output was identical in the original environment, and differed from the stored values by less than 0.0001 with other library versions.
 - "needs images", "needs weights": the predictions themselves can be regenerated only with the public images or the model checkpoints, which are not included.
 
 ### Main article
@@ -80,7 +80,7 @@ Run from the repository root after `python tools/relocate.py`, with `PY=yolo_pil
 | Table X: flag model of the final configuration | `flag_folds_01234.json`, `flag_interim.json` (folds 0–2); predictions `yolo_ablation/fold_<f>/JFctrl_flag_*.json`; `jf_controls/AMENDMENT_1.md` | *CPU* `flag_interim.py 0,1,2,3,4`; training: `yolo_pilot/code/lane_jfctrl.sh` |
 | Table X: flag, grid and placebo models of the initial version, Holm correction | `refactor_v2/reports/access_v1/contrasts.json` | *CPU* from `refactor_v2/`: `python -m experiments.access_contrasts_v1 contrasts` |
 | Fig. 9: region content at two proposal thresholds, five folds | `revision_v9_threshold.json`; predictions `revision_v9/preds/r284_fold<f>.json` | *CPU* `revision_v9_threshold.py`; `revision_v9/run_B.sh` needs images and weights |
-| External radiographs, GRAZPEDWRI-DX: locked evaluation with AUROC and AUPRC as primary measures (`PROTOCOL.md`, 3 December 2026) | `paper_jf/results/external_jf.json`, `v4_grounded_next/runs/external_grazped/` (protocol, hashes, predictions); `revision_v9_ext.json` (the same AUPRC recomputed, and the internal contrasts on folds 1–4) | *CPU* `paper_jf/analysis/ext_analyze.py` (box metrics also need `folder_structure.zip` of the dataset in `.evaluation_runtime/data/external_grazpedwri/raw/`), `revision_v9_ext.py` |
+| External radiographs, GRAZPEDWRI-DX: locked evaluation with AUROC and AUPRC as primary measures (`PROTOCOL.md`, 3 December 2026) | `paper_jf/results/external_jf.json`, `v4_grounded_next/runs/external_grazped/` (protocol, hashes, predictions); `revision_v9_ext.json` (the same AUPRC recomputed, and the internal contrasts on folds 1–4) | *CPU* `paper_jf/analysis/ext_analyze.py` (the box metrics are recomputed only if `folder_structure.zip` of the dataset is in `.evaluation_runtime/data/external_grazpedwri/raw/`; otherwise the stored values are kept), `revision_v9_ext.py` |
 | External radiographs, MURA normal studies: protocol and aggregate results only | `paper_jf/results/external_mura.json`, `v4_grounded_next/runs/external_mura/PROTOCOL.md` | `paper_jf/analysis/mura_ext.py`, `mura_analyze.py` (need MURA from its owners) |
 | Selective answering | `paper_jf/results/pack1.json`, `strata_reliability.json` | *CPU* `paper_jf/analysis/pack1.py`, `strata_reliability.py` |
 | Tumor questions | `btxrd_ci.json`, `revision_v9_btxrd.json` (without near-duplicates) | *CPU* `btxrd_ci.py`, `revision_v9_btxrd.py` |
