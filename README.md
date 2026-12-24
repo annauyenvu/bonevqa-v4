@@ -188,6 +188,18 @@ Analyses of the article on what a detector region adds to fracture VQA. Same nam
 | Near-duplicate check across datasets | `dup_check.json` | `dup_check.py` (needs images) |
 | Result figures | `paper_access/figures/` (generated) | *CPU* `figs.py evidence gain mech` |
 
+Additional analyses of 24 December 2026 (protocol written before their outputs: `v4_grounded_next/runs/revision_v9/PROTOCOL.md`; all are exploratory, because the test folds had been used before):
+
+| Result | Stored files (`paper_access/results/`) | Command |
+|---|---|---|
+| Use of region content at two proposal thresholds (r = 0.02 and r = 0.284), five folds | `revision_v9_threshold.json`; predictions `revision_v9/preds/r284_fold<f>.json` | `revision_v9/run_B.sh` (needs weights and images); *CPU* `revision_v9_threshold.py` |
+| Detector statistics added to every model under one protocol (logistic regression fitted on calibration and model-val images, applied once to the test fold) | `revision_v9_fusion.json`; held-out predictions in `revision_v9/preds/` | `run_A_mobilenet.sh`, `run_A_vlm.sh`, `biomedclip_calval.py`, `jf_modelval.py` (need images or weights); *CPU* `revision_v9_fusion.py` |
+| Macro-average and balanced accuracy, majority-answer baseline | `revision_v9.json` | *CPU* `revision_v9.py` |
+| Rule-based VQA baseline: detector boxes, image-feature classifiers and answer templates | `revision_v9_rules.json` | `revision_v9_rules.py` (needs the BiomedCLIP features written by `refactor_v2/experiments/access_image_baselines_v1.py`) |
+| AUPRC on GRAZPEDWRI-DX; results on folds 1–4 only | `revision_v9_ext.json` | *CPU* `revision_v9_ext.py` |
+| BTXRD without the four test images that have a near-duplicate in training or validation data | `revision_v9_btxrd.json` | *CPU* `revision_v9_btxrd.py` |
+| Threshold figure | `paper_access/figures/` (generated) | *CPU* `figs_v9.py threshold` |
+
 Protocols, with what was fixed before each prediction run, are stored next to the predictions (`PROTOCOL.md`, `AMENDMENT_1.md`).
 
 `dataset.csv` of FracAtlas and of GRAZPEDWRI-DX (image-level labels, CC BY 4.0) are included unchanged because the scripts read them.
