@@ -289,7 +289,7 @@ const SCENES = [
      const ol = h('ol'); ol.style.margin = '16px 0 0'; ol.style.paddingLeft = '20px';
      SCENES.slice(1).forEach((sc, i) => ol.append(h('li', {}, sc.title)));
      el.append(h('div', { class: 'chart-sub' }, '')); el.append(ol);
-   }, src: 'Mục III-C, III-K của bài báo; Chương 4 luận văn.' },
+   }, src: 'Chương 4 luận văn.' },
 
  { title: 'Rò rỉ: con số 96,75% không đứng vững', q: 'Độ chính xác cao của pipeline cũ đến từ ảnh hay từ thông tin lấy từ nhãn?',
    say: `Pipeline cũ đạt ${pc2(K.leak.acc[0].value)} nhưng dùng đa giác gãy, tên vùng và hộp của bác sĩ ngay lúc suy luận. Bỏ các đầu vào này, độ chính xác còn ${pc2(K.leak.acc[1].value)}. Chỉ với hình học của vùng chú thích, không cần nhìn điểm ảnh nào, một bộ phân loại đơn giản trả lời đúng ${pc2(K.leak.pixel_free[1].value)} câu hỏi gãy xương. Vì vậy, hệ thống mới khoá chặt đầu vào: chỉ ảnh và câu hỏi.`,
@@ -303,7 +303,7 @@ const SCENES = [
      const c2 = h('div', { class: 'chart' }); el.append(c2);
      hbars(c2, K.leak.pixel_free.map((r, i) => ({ label: r.label, value: r.value, emph: i === 1 })), { max: 100, ticks: [0, 25, 50, 75, 100], fmt: pc2, tick: v => v + '%', labelW: 300, aria: 'Bộ phân loại không dùng pixel' });
    }, table: () => table(['Điều kiện', 'Giá trị'], [...K.leak.acc.map(r => [r.label, pc2(r.value)]), ...K.leak.pixel_free.map(r => ['Không pixel: ' + r.label, pc2(r.value)]), ...K.leak.v4_ap.map(r => [r.label + ' (AP)', f3(r.value)])]),
-   src: 'Bảng Leakage audit (IV-B) của bài báo.' },
+   src: 'Bảng Leakage audit.' },
 
  { title: 'Detector: YOLOv8 định vị tốt hơn Faster R-CNN', q: 'Đổi sang YOLOv8 có cho hộp gãy xương tốt hơn không?',
    say: `Trên fold 0, ở cùng mức báo động giả, YOLOv8 gần như tăng gấp đôi Box AP50 so với Faster R-CNN của V4, từ ${f3(K.det[0].ap50)} lên ${f3(K.det[3].ap50)}. Detector kết hợp Y2, huấn luyện trên cả FracAtlas và BTXRD, còn phân biệt ảnh có gãy tốt nhất, với Image AP ${f3(K.det[3].image_ap)}.`,
@@ -315,7 +315,7 @@ const SCENES = [
      const c = h('div', { class: 'chart' }); el.append(c);
      dots(c, K.det.map((r, i) => ({ label: r.label, values: [r.ap50, r.recall3, r.image_ap], emph: i === 3 })), ser, { min: 0.2, max: 0.9, ticks: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], fmt: f3, tick: f1, labelW: 270, rowH: 46, labels: (r, j) => j === 0, labelSide: () => 'l', aria: 'Chất lượng detector' });
    }, table: () => table(['Detector', 'Box AP50', 'Top-3 recall', 'Image AP', 'Image AUROC'], K.det.map(r => [r.label, f3(r.ap50), f3(r.recall3), f3(r.image_ap), f3(r.auroc)])),
-   src: 'Bảng Fracture detectors (IV-C), ngưỡng báo động giả 28,4%.' },
+   src: 'Bảng Fracture detectors, ngưỡng báo động giả 28,4%.' },
 
  { title: 'Detector tốt hơn ≠ VQA tốt hơn', q: 'Chỉ thay detector tốt hơn lúc suy luận có làm câu trả lời tốt hơn không?',
    say: `Thay detector mà không huấn luyện lại thì AUPRC gần như không đổi: chênh lệch chỉ ${ciTxt(K.factorial.swap_y2)}. Lợi ích chỉ xuất hiện khi mô hình được huấn luyện lại trên các proposal cross-fitted của chính detector đó; tương tác detector nhân chế độ huấn luyện là ${ciTxt(K.factorial.interaction_y2)}. Nói cách khác, quan trọng là chế độ định vị, không chỉ chất lượng hộp.`,
@@ -327,7 +327,7 @@ const SCENES = [
      const c = h('div', { class: 'chart' }); el.append(c);
      dots(c, K.factorial.groups.map((g, i) => ({ label: g.label, values: g.values, emph: i === 2 })), ser, { min: 0.70, max: 0.84, ticks: [0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84], fmt: f3, tick: f2, rowH: 54, labelW: 200, labels: (r, j) => r.emph && j > 0, aria: 'Thực nghiệm giai thừa detector và chế độ huấn luyện' });
    }, table: () => table(['Detector', ...K.factorial.series], K.factorial.groups.map(g => [g.label, ...g.values.map(f3)])),
-   src: 'Bảng Detector × training-regime factorial (IV-D).' },
+   src: 'Bảng Detector × training-regime factorial.' },
 
  { title: 'Năm fold: JF cao nhất ở cả 5/5 fold', q: 'Cấu hình cuối JF có vượt V4 một cách ổn định không?',
    say: `Trên cả năm fold, JF là cấu hình cao nhất, với AUPRC trung bình ${f3(L.mean[4])} so với ${f3(L.mean[0])} của V4. Khoảng tin cậy 95% của chênh lệch JF trừ V4 nằm trên 0 ở cả năm fold. Bước quyết định là mức vận hành của detector: chỉ riêng bước này đã thêm trung bình ${sg(L.mean_jf_yxfj)}. Bỏ 99 ảnh có dụng cụ kim loại, thứ tự vẫn giữ nguyên.`,
@@ -340,7 +340,7 @@ const SCENES = [
      lines(c, L.arms, [...L.folds.map(f => ({ name: f.label, values: f.values, color: css('--muted-mark'), width: 1.5 })), { name: 'Trung bình', values: L.mean, color: css('--s1'), width: 3, emph: true }],
        { min: 0.68, max: 0.88, ticks: [0.70, 0.75, 0.80, 0.85], fmt: f3, height: 360, aria: 'Bậc cấu hình theo fold' });
    }, table: () => table(['Fold', ...L.arms, 'JF − V4 [KTC 95%]'], [...L.folds.map(f => [f.label, ...f.values.map(f3), ciTxt(f.jf_v4)]), ['Trung bình', ...L.mean.map(f3), sg(L.mean_jf_v4)], ['Trung bình, bỏ ảnh có dụng cụ', ...L.mean_nohw.map(f3), ''], ['AUROC trung bình', ...L.mean_auroc.map(f3), '']]),
-   src: 'Bảng Fracture AUPRC on test by fold (IV-F), seed 42.' },
+   src: 'Bảng Fracture AUPRC on test by fold, seed 42.' },
 
  { title: 'So sánh trên cùng 4.013 ảnh', q: 'JF đứng ở đâu so với các bộ phân loại ảnh và các kiểu gợi ý khác?',
    say: `Trên cùng 4.013 ảnh test và cùng các fold, JF đạt AP gộp ${f3(S.find(r => r.jf).ap)}. Mạnh nhất trong nhóm chỉ dùng ảnh là MobileNetV3 với ${f3(S[1].ap)}. Các bản điều chỉnh theo nguyên lý FAVP, LaPA và Lens trong cùng khung không vượt được mô hình Base. Lưu ý: đây là bản điều chỉnh trong khung của luận văn, không phải hệ thống gốc của các tác giả.`,
@@ -353,7 +353,7 @@ const SCENES = [
        tip: [{ value: f3(r.ap), label: r.label + ' · AP gộp', color: r.jf ? css('--s1') : css('--muted-mark') }, { value: 'AUROC ' + f3(r.auroc) + ' · Sens ' + f3(r.sens) + ' · Spec ' + f3(r.spec), label: '' }, ...(r.diff ? [{ value: ciTxt(r.diff), label: 'JF − phương pháp (AP gộp)' }] : [])] }));
      hbars(c, rows, { max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: f3, tick: f1, labelW: 260, aria: 'So sánh phương pháp' });
    }, table: () => table(['Phương pháp', 'AP gộp', 'AUROC', 'Sens.', 'Spec.', 'JF − phương pháp'], S.map(r => [r.label, f3(r.ap), f3(r.auroc), f3(r.sens), f3(r.spec), r.diff ? ciTxt(r.diff) : '—'])),
-   src: 'Bảng Same-image comparison (IV-H).' },
+   src: 'Bảng Same-image comparison.' },
 
  { title: 'Lợi ích đến từ đâu? Từ tín hiệu của detector', q: 'Kiến trúc gợi ý vùng có cần thiết, hay chỉ cần vài con số từ detector?',
    say: `Đây là kết quả quan trọng nhất để diễn giải đúng hệ thống. Ghép mô hình Base không dùng vùng với bốn thống kê của detector bằng một hồi quy logistic cho AUPRC ${f3(fusion.auprc)}, ngang hoặc cao hơn JF với ${f3(jfArch)}. Trên các ảnh gãy mà detector không đưa ra hộp nào, JF chỉ phát hiện ${pc(K.nobox_sens[1].value * 100)}, thấp hơn Base với ${pc(K.nobox_sens[0].value * 100)}. Vậy gợi ý vùng là kênh truyền bằng chứng của detector, chưa phải bằng chứng mô hình nhìn đúng vị trí tổn thương.`,
@@ -367,7 +367,7 @@ const SCENES = [
        [{ name: 'AUPRC', color: css('--s1') }], { min: 0.70, max: 0.88, ticks: [0.70, 0.74, 0.78, 0.82, 0.86], fmt: f3, tick: f2, rowH: 36, labelW: 250, labels: () => true, ref: { v: jfArch, label: 'JF ' + f3(jfArch) }, aria: 'JF so với detector' });
      el.append(tiles(K.nobox_sens.map(r => ({ l: 'Ảnh gãy không có hộp — độ nhạy ' + r.label, v: pc(r.value * 100) }))));
    }, table: () => table(['Mô hình', 'AUPRC', 'JF − mô hình [KTC 95%]'], A.map(r => [r.label, f3(r.auprc), r.diff ? ciTxt(r.diff) : '—'])),
-   src: 'Bảng The final system against its own detector (IV-G), Bảng Missed fractures (IV-M).' },
+   src: 'Bảng The final system against its own detector, Bảng Missed fractures.' },
 
  { title: 'Kiểm tra ngoại: cổ tay trẻ em', q: 'Giữ nguyên mô hình, hệ thống có chuyển sang dữ liệu khác được không?',
    say: `Trên 2.000 ảnh cổ tay trẻ em GRAZPEDWRI-DX, với giao thức khoá trước, AUROC của JF giảm từ ${f3(E.internal_auroc)} xuống ${f3(extJF)}, ngang mô hình Base không dùng vùng (${f3(extBase)}). Nguyên nhân là detector gần như không bắn trên gãy xương ở dữ liệu này: chỉ ${pc(extDet[2] * 100)} ảnh gãy có hộp. Lớp tin cậy cũng mất độ tin cậy: giá trị dự báo âm của câu trả lời "không" chỉ còn ${viNum(extTrust[2])}.`,
@@ -380,7 +380,7 @@ const SCENES = [
        { min: 0.5, max: 1.0, ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0], fmt: f3, tick: f1, rowH: 38, labelW: 250, labels: () => true, ref: { v: E.internal_auroc, label: 'JF nội bộ ' + f3(E.internal_auroc) }, aria: 'Kiểm tra ngoại' });
      el.append(tiles([{ l: 'Ảnh gãy có hộp của detector', v: pc(extDet[2] * 100), d: 'ngưỡng riêng của detector' }, { l: 'Lớp tin cậy trả lời', v: extTrust[0].replace('.', ','), d: 'nội bộ ≈ 80%' }, { l: 'NPV của câu trả lời "không"', v: viNum(extTrust[2]), d: 'nội bộ ' + viNum(npv[0]) }]));
    }, table: () => table(['Mô hình', 'AUROC ngoại kiểm'], E.rows.map(r => [r.label, f3(r.auroc)])),
-   src: 'Bảng External evaluation (IV-I), Bảng MURA check.' },
+   src: 'Bảng External evaluation, Bảng MURA check.' },
 
  { title: 'U xương (thăm dò): phát hiện tốt, gọi tên còn yếu', q: 'Hệ thống trả lời các câu hỏi về u xương trên BTXRD tốt đến đâu?',
    say: `Với u xương, JF phát hiện có u tốt, AUROC ${f3(B.internal[0])} trên test nội bộ và ${f3(B.external[0])} ở hai trung tâm khác. Phân biệt lành hay ác giảm mạnh khi đổi trung tâm, từ ${f3(B.internal[1])} xuống ${f3(B.external[1])}. Chẩn đoán chín loại chỉ đúng ${pc(B.internal[2] * 100)}, và độ chính xác cân bằng chỉ ${f3(B.balanced[0])}, vì mô hình gần như chỉ gọi ba loại thường gặp nhất. Phần này là thăm dò, chưa đủ để dùng ngoài trung tâm huấn luyện.`,
@@ -394,7 +394,7 @@ const SCENES = [
        { min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], fmt: f3, tick: f1, rowH: 56, labelW: 230, labels: () => true, labelSide: (r, j) => (j === 0 ? 'r' : 'l'), aria: 'Câu hỏi u xương' });
      el.append(tiles([{ l: 'Chẩn đoán: lớp đa số', v: f3(B.majority[0]), d: 'nội bộ; ngoại ' + f3(B.majority[1]) }, { l: 'Chẩn đoán: độ chính xác cân bằng', v: f3(B.balanced[0]), d: 'ngoại ' + f3(B.balanced[1]) + '; lớp đa số 0,111' }]));
    }, table: () => table(['Chỉ số', 'Test nội bộ', 'Trung tâm khác'], B.metrics.map((m, i) => [m, f3(B.internal[i]), f3(B.external[i])]).concat([['Chẩn đoán, lớp đa số', f3(B.majority[0]), f3(B.majority[1])], ['Chẩn đoán, độ chính xác cân bằng', f3(B.balanced[0]), f3(B.balanced[1])]])),
-   src: 'Bảng Bone-tumor questions (IV-K).' },
+   src: 'Bảng Bone-tumor questions.' },
 
  { title: 'Lớp tin cậy: biết khi nào chuyển bác sĩ', q: 'Có thể chỉ trả lời khi đủ chắc, và chuyển phần còn lại cho bác sĩ không?',
    say: `Lớp tin cậy kết hợp xác suất của mô hình với điểm hộp cao nhất của detector. Ở điểm vận hành 80%, hệ thống trả lời ${ans[0].replace('.', ',')} câu hỏi gãy xương với độ chính xác ${viNum(ans[1])}, phần còn lại chuyển bác sĩ đọc. Tuy vậy, ${npv[1].replace(' / ', ' trên ')} ca gãy vẫn bị trả lời "không": câu trả lời âm khi không có hộp không được dùng để loại trừ gãy xương.`,
@@ -408,7 +408,7 @@ const SCENES = [
      hbars(c, [{ label: 'Chỉ biên độ đầu ra', value: +aurc[0] }, { label: 'Lớp tin cậy, không điểm detector', value: +aurc[1] }, { label: 'Lớp tin cậy + điểm detector', value: +aurc[2], emph: true }],
        { max: 0.04, ticks: [0, 0.01, 0.02, 0.03, 0.04], fmt: f3, tick: f2, labelW: 260, aria: 'AURC' });
    }, table: () => table(['Chỉ số', 'Giá trị'], [['Trả lời ở điểm 80%; độ chính xác', viNum(R.answered)], ['NPV "không"; ca gãy bị trả lời "không"', viNum(R.npv)], ['ECE / Brier, thô', viNum(R.ece[0])], ['ECE / Brier, Platt', viNum(R.ece[1])], ['AURC (biên độ / tin cậy / + detector)', viNum(R.aurc)], ['JF + dự phòng Base: độ nhạy, độ đặc hiệu', viNum(R.fallback)]]),
-   src: 'Bảng Missed fractures, fallbacks and reliability (IV-M).' },
+   src: 'Bảng Missed fractures, fallbacks and reliability.' },
 
  { title: 'Theo nhóm câu hỏi: tăng ở câu "có gãy không"', q: 'JF cải thiện những loại câu hỏi nào so với V4?',
    say: `Trên ${famAll.n.toLocaleString('vi-VN')} cặp hỏi đáp, độ chính xác tổng tăng từ ${f3(famAll.v4)} lên ${f3(famAll.jf)}. Phần tăng nằm ở các câu phụ thuộc việc có gãy hay không: câu chuẩn, số ổ gãy, bất thường và mô tả. Các câu hỏi vị trí gãy gần như không đổi. Điều này khớp với kết luận trước: tín hiệu detector giúp biết có gãy, chưa giúp chỉ ra gãy ở đâu.`,
@@ -422,7 +422,7 @@ const SCENES = [
        tips: [[{ value: f3(r.v4), label: r.label + ' · V4', color: css('--muted-mark') }], [{ value: f3(r.jf), label: r.label + ' · JF (' + r.n.toLocaleString('vi-VN') + ' cặp)', color: css('--s1') }, { value: ciTxt(r.diff), label: 'JF − V4' }]] })), ser,
        { min: 0.45, max: 1.0, ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0], fmt: f3, tick: f1, rowH: 30, labelW: 230, aria: 'Theo nhóm câu hỏi' });
    }, table: () => table(['Nhóm câu hỏi', 'Số cặp', 'V4', 'JF', 'JF − V4 [KTC 95%]'], K.families.map(r => [r.label, r.n.toLocaleString('vi-VN'), f3(r.v4), f3(r.jf), ciTxt(r.diff)])),
-   src: 'Bảng Exact-match accuracy by question family (IV-J).' },
+   src: 'Bảng Exact-match accuracy by question family.' },
 
  { title: 'Demo chạy trên CPU: 1–2 giây mỗi câu', q: 'Hệ thống có đủ nhanh để dùng tương tác trên máy tính thường không?',
    say: `Demo chạy trọn trên CPU của máy cá nhân (${K.latency.device.replace(/^cpu \((.*)\)$/, '$1')}). Trung vị thời gian trả lời là khoảng ${f1(K.latency.rows[2].p50)} giây cho câu hỏi gãy xương và ${f1(K.latency.rows[4].p50)} giây cho câu chẩn đoán chín loại, vì phải chấm điểm từng ứng viên. Phân vị 95 đều dưới 3 giây.`,
@@ -448,11 +448,11 @@ const SCENES = [
      });
      el.append(d);
      { const _e = h('p', { class: 'chart-sub' }, 'Giới hạn: một seed cho phần lớn thí nghiệm; u xương là thăm dò; chưa kiểm định lâm sàng; câu hỏi là mẫu sinh tự động.'); _e.style.marginTop = '14px'; el.append(_e); }
-   }, src: 'Mục V (Discussion) và VI (Conclusion) của bài báo; Kết luận luận văn.' },
+   }, src: 'Kết luận luận văn.' },
 ];
 window.SCENES = SCENES;
 function scenesMarkdown() {
-  return `# Kịch bản trình bày kết quả thử nghiệm BoneVQA (JF)\n\nMỗi cảnh: câu hỏi, biểu đồ, kết luận trên màn hình và lời dẫn để đọc. Số liệu lấy tự động từ bảng của bài báo (${K.source}) và demo_jf/benchmark.json.\n\n` +
+  return `# Kịch bản trình bày kết quả thử nghiệm BoneVQA (JF)\n\nMỗi cảnh: câu hỏi, biểu đồ, kết luận trên màn hình và lời dẫn để đọc. Số liệu lấy tự động từ ${K.source} và demo_jf/benchmark.json.\n\n` +
     SCENES.map((s, i) => `## Cảnh ${i + 1}/${SCENES.length} · ${s.title}\n\n**Câu hỏi:** ${s.q}\n\n` + (s.take.length ? `**Kết luận trên màn hình**\n\n${s.take.map(t => '- ' + t).join('\n')}\n\n` : '') + `**Lời dẫn**\n\n> ${s.say}\n\n*Nguồn:* ${s.src}\n`).join('\n');
 }
 

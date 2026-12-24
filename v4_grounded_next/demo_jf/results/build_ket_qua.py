@@ -1,8 +1,8 @@
-"""Build web/ket_qua_data.js for the results page from the final manuscript tables and the demo benchmark.
+"""Build web/ket_qua_data.js for the results page from the result tables of the thesis demo and the demo benchmark.
 
     python3 -I v4_grounded_next/demo_jf/results/build_ket_qua.py
 
-Every number on the page comes from a table of the IEEE Access manuscript (sources/manuscript.md, version of 08/12/2026)
+Every number on the page comes from the result tables of 08/12/2026 (sources/manuscript.md, not in this repository)
 or from demo_jf/benchmark.json; nothing is typed by hand. A missing row or column stops the build.
 """
 import json
@@ -56,7 +56,7 @@ def ci(s):
     return [num(s, 0), num(s, 1), num(s, 2)]
 
 
-D = {"source": "IEEE Access manuscript, version 08/12/2026 (output/ieee_access_jf_20261122/sources/manuscript.md)"}
+D = {"source": "result tables of 08/12/2026"}
 
 # 1. Leakage audit
 D["leak"] = {

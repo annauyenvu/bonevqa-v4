@@ -23,10 +23,10 @@ Mọi thứ chạy cục bộ, chỉ dùng CPU, không cần mạng. Nhật ký 
 Trang http://127.0.0.1:8021/static/ket_qua.html, hoặc nút **Kết quả thử nghiệm** trên giao diện demo.
 
 - 13 cảnh, mỗi cảnh trả lời một câu hỏi: rò rỉ → detector → chế độ định vị → 5 fold → so sánh → nguồn gốc lợi ích → kiểm tra ngoại → u xương → lớp tin cậy → nhóm câu hỏi → tốc độ → tổng kết.
-- Mỗi cảnh có biểu đồ (rê chuột để xem số), **Kết luận**, **Lời dẫn** để đọc khi trình bày, nguồn (bảng của bài báo), và nút **Hiện bảng số liệu**.
+- Mỗi cảnh có biểu đồ (rê chuột để xem số), **Kết luận**, **Lời dẫn** để đọc khi trình bày, nguồn (tên bảng kết quả), và nút **Hiện bảng số liệu**.
 - Phím ← / → để chuyển cảnh. **Chế độ trình chiếu** ẩn mục lục và phóng chữ. **Tự chạy** tự chuyển cảnh sau mỗi 15 giây. **Tải kịch bản (.md)** tải toàn bộ lời dẫn.
 - Kịch bản dạng văn bản: `results/KICH_BAN_KET_QUA.md`.
-- Số liệu không gõ tay: `results/build_ket_qua.py` đọc các bảng của bản thảo bài báo (`output/ieee_access_jf_20261122/sources/manuscript.md`, bản 08/12/2026) và `benchmark.json`, rồi ghi `web/ket_qua_data.js`. Nếu bảng trong bài báo thay đổi, chạy lại:
+- Số liệu không gõ tay: `results/build_ket_qua.py` đọc các bảng kết quả ngày 08/12/2026 (không kèm trong repo) và `benchmark.json`, rồi ghi `web/ket_qua_data.js`. Nếu bảng kết quả thay đổi, chạy lại:
 
 ```bash
 python3 -I ~/Downloads/BONEVQA/v4_grounded_next/demo_jf/results/build_ket_qua.py

@@ -1,4 +1,4 @@
-"""Figures of the IEEE Access manuscript (English labels). Every number is read from stored result files.
+"""Figures of the final-system analyses (English labels). Every number is read from stored result files.
 
 Run: yolo_pilot/venv/bin/python -I analysis/figs.py
 Writes sources/img/fig1_framework.png, fig3_regime.png, fig4_ladder.png, fig5_forest.png, fig6_cases.png.
