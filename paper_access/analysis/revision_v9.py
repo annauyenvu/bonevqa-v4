@@ -16,7 +16,7 @@ for f in range(5):
     for k in REC:
         if FO[k] == f: A["Question-only"][k] = tr[fam(k[1])].most_common(1)[0][0]
 K = sorted(REC); F = np.array([fam(k[1]) for k in K]); g = np.array([norm(REC[k]) for k in K]); im = np.array([k[0] for k in K]); u, inv = np.unique(im, return_inverse=True); by = [np.where(inv == j)[0] for j in range(len(u))]
-rng = np.random.default_rng(20261224); BB = [np.concatenate([by[j] for j in rng.integers(0, len(u), len(u))]) for _ in range(500)]
+rng = np.random.default_rng(20261223); BB = [np.concatenate([by[j] for j in rng.integers(0, len(u), len(u))]) for _ in range(1000)]  # one question-level bootstrap for qa_location.py, revision_v9.py and revision_v9_rules.py: same seed, order and number of resamples
 C = {a: np.array([norm(P[k]) == t for k, t in zip(K, g)], float) for a, P in A.items()}
 fams = sorted(set(F)); R["n_types"] = {k: int((F == k).sum()) for k in fams}
 gold = {k: Counter(g[F == k]) for k in fams}; R["top_share"] = {k: [v.most_common(1)[0][0], v.most_common(1)[0][1] / sum(v.values()), len(v)] for k, v in gold.items()}

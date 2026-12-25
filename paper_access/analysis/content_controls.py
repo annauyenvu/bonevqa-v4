@@ -3,7 +3,7 @@ Effects are averaged over random draws at the metric level, then over folds.   y
 import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from common import *
 P = ROOT / "v4_grounded_next/runs/jf_controls/preds"; OUT = Path(__file__).resolve().parents[1] / "results/content_controls.json"
-CONDS = ["constant", "grey", "swap_any", "swap_fp", "swap_tp", "placebo", "oracleloc", "removed"]; NB = 1000; R = {}
+CONDS = ["constant", "grey", "swap_any", "swap_fp", "swap_tp", "placebo", "oracleloc", "removed"]; NB = 2000; R = {}
 rng = np.random.default_rng(20261223)
 def summ(v, lo=2.5, hi=97.5):
     v = np.array(v, float); return [float(np.nanpercentile(v, lo)), float(np.nanpercentile(v, hi))]

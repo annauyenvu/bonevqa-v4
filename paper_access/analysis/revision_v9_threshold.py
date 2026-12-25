@@ -12,7 +12,7 @@ for a, b in zip(T["0.284"], T["0.02"]):
     b["has"], b["y"], b["c"], b["ids"] = b["has"][ix], a["y"], a["c"], a["ids"]
 for f, a in zip(fs, T["0.284"]):                          # parity with the stored test predictions
     s = {r["image_id"]: r["p_final"] for r in json.load(open(YA / f"fold_{f}/J_v4cf_yolojoint_btxrd_test.json"))["rows"]}; print("fold", f, "max diff to stored own-box predictions", max(abs(s[i] - p) for i, p in zip(a["ids"], a["real"][0])))
-rng = np.random.default_rng(20261224); G = [[np.where(t["c"] == c)[0] for c in np.unique(t["c"])] for t in T["0.02"]]; BB = [[np.concatenate([g[j] for j in rng.integers(0, len(g), len(g))]) for g in G] for _ in range(2000)]; full = [np.arange(len(t["y"])) for t in T["0.02"]]
+rng = np.random.default_rng(20261223); G = [[np.where(t["c"] == c)[0] for c in np.unique(t["c"])] for t in T["0.02"]]; BB = [[np.concatenate([g[j] for j in rng.integers(0, len(g), len(g))]) for g in G] for _ in range(2000)]; full = [np.arange(len(t["y"])) for t in T["0.02"]]  # resamples of content_controls.py, seed 42
 m = lambda r, k, B: float(np.mean([np.mean([ap(t["y"][b], v[b]) for v in t[k]]) for t, b in zip(T[r], B)])); R = {"folds": fs}; bs = {}
 for r in T:
     b0 = np.array([m(r, "real", b) for b in BB]); R[r] = {"own": m(r, "real", full), "n_box": [[int((t["has"] & (t["y"] == c)).sum()) for c in (1, 0)] for t in T[r]]}
