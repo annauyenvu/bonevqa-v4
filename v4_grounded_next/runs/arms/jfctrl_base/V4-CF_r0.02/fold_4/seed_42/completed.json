@@ -1,0 +1,95 @@
+{
+  "arm": "V4-CF",
+  "fold": "4",
+  "seed": 42,
+  "overrides": {
+    "vnext_enabled": false
+  },
+  "joint": true,
+  "updates": 2832,
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 1416,
+      "mean_loss_fracatlas": 1.5058508597837297,
+      "mean_loss_btxrd": 1.2505724049960205,
+      "n_fracatlas": 2878,
+      "n_btxrd": 2786
+    },
+    {
+      "epoch": 2,
+      "updates": 2832,
+      "mean_loss_fracatlas": 0.9025424087770889,
+      "mean_loss_btxrd": 0.753938601097548,
+      "n_fracatlas": 2878,
+      "n_btxrd": 2786
+    }
+  ],
+  "model_val": {
+    "n": 321,
+    "prevalence": 0.17757009345794392,
+    "auprc": 0.7910026475178358,
+    "auroc": 0.9049043062200957,
+    "sens@0.5_m1": 0.6842105263157895,
+    "n_pos_m1": 38,
+    "sens@0.5_m0": 0.631578947368421,
+    "n_pos_m0": 19,
+    "spec@0.5": 0.9659090909090909
+  },
+  "btxrd_model_val": {
+    "tumor": {
+      "n": 293,
+      "prevalence": 0.45733788395904434,
+      "auprc": 0.7948477310900344,
+      "auroc": 0.8050314465408805,
+      "sens@0.5": 0.6716417910447762,
+      "spec@0.5": 0.7735849056603774,
+      "accuracy@0.5": 0.726962457337884,
+      "m_rate_pos": 0.5223880597014925,
+      "m_rate_neg": 0.018867924528301886,
+      "auroc_of_proposal_flag": 0.7517600675865953
+    },
+    "malignancy": {
+      "n": 134,
+      "prevalence": 0.08955223880597014,
+      "auprc": 0.47880863395463247,
+      "auroc": 0.8237704918032787,
+      "sens@0.5": 0.3333333333333333,
+      "spec@0.5": 0.9672131147540983,
+      "accuracy@0.5": 0.9104477611940298,
+      "m_rate_pos": 0.5833333333333334,
+      "m_rate_neg": 0.5163934426229508,
+      "auroc_of_proposal_flag": 0.5334699453551912
+    },
+    "diagnosis": {
+      "n": 134,
+      "accuracy": 0.5149253731343284,
+      "balanced_accuracy": 0.22172688422688422,
+      "macro_f1": 0.17197101762288972,
+      "recall_by_class": {
+        "giant cell tumor": 0.0,
+        "multiple osteochondromas": 0.0,
+        "osteochondroma": 0.8307692307692308,
+        "osteofibroma": 0.0,
+        "osteosarcoma": 0.7272727272727273,
+        "other benign bone tumor": 0.0,
+        "other malignant bone tumor": 0.0,
+        "simple bone cyst": 0.4375,
+        "synovial osteochondroma": 0.0
+      },
+      "n_by_class": {
+        "giant cell tumor": 9,
+        "multiple osteochondromas": 11,
+        "osteochondroma": 65,
+        "osteofibroma": 10,
+        "osteosarcoma": 11,
+        "other benign bone tumor": 2,
+        "other malignant bone tumor": 1,
+        "simple bone cyst": 16,
+        "synovial osteochondroma": 9
+      },
+      "answers_outside_label_set": 0
+    }
+  },
+  "seconds": 6714.868263959885
+}

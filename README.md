@@ -2,7 +2,7 @@
 
 Reproducibility package for the article *Disentangling Detector Cues from Regional Image Evidence in Fracture Visual Question Answering: A Controlled Study* (Uyen Dinh Bao Vu and Ngoc Quoc Ly).
 
-**Summary.** Systems for medical visual question answering often pass detector regions to the answering model, and the gain is read as closer visual inspection. This study separates two explanations: the image content of the regions, and the signal that the detector fired. On 4,013 FracAtlas radiographs in five component-disjoint folds, detector regions raise fracture AUPRC from 0.725 to 0.846, but a region-free model that receives only the box-presence flag also reaches 0.846, and replacing the region content by a constant leaves AUPRC unchanged. The dependence on region content grows at a looser proposal threshold. No resolved gain was found on 2,000 pediatric wrist radiographs (GRAZPEDWRI-DX). BoneVQA is the instrument of this analysis, not a proposed new architecture, and it is not a clinical device.
+**Summary.** Systems for medical visual question answering often pass detector regions to the answering model, and the gain is read as closer visual inspection. This study separates two explanations: the image content of the regions, and the signal that the detector fired. On 4,013 FracAtlas radiographs in five component-disjoint folds, detector regions raise fracture AUPRC from 0.725 to 0.846, but a region-free model that receives only the box-presence flag also reaches 0.846, and replacing the region content by a constant leaves AUPRC unchanged. Training the region-free model on the same joint schedule as BoneVQA gives 0.737. The dependence on region content grows at a looser proposal threshold. No resolved gain was found on 2,000 pediatric wrist radiographs (GRAZPEDWRI-DX). BoneVQA is the instrument of this analysis, not a proposed new architecture, and it is not a clinical device.
 
 The package contains the source code, the component-grouped five-fold splits and question-answer files, the analysis protocols, and the stored per-image predictions. The analysis scripts recompute the reported statistics from these predictions. Model checkpoints and raw images are not included (see [Checkpoints and images](#checkpoints-and-images)).
 
@@ -24,6 +24,7 @@ The article uses one system name, **BoneVQA**. The files keep the internal names
 | BoneVQA, training seed 43 | `JF_s43_v4cf_yolojoint_btxrd_r0.02` |
 | BoneVQA with cross-fitted BTXRD proposals, fold 0 | `JFcf_v4cf_yolojoint_btxrd_r0.02` |
 | Flag model, final configuration | `JFctrl_flag` |
+| Base-Joint (region-free model on the joint schedule) | `JFctrl_base` |
 | Flag, grid and placebo models, initial version | `V4_flag`, `V4_grid`, `V4_placebo` |
 | Base + presence | `presence` in `stats_same_boxes.json` |
 | Base + S, Base + Sτ | `S` = detector statistics from all boxes, `Sτ` = the same statistics from only the boxes that BoneVQA receives (`M3` in some result files is Base + S) |
@@ -56,7 +57,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # open_clip_torch 2.26.1 loads BiomedCLIP from the Hugging Face hub
 ```
 
-The scripts were run with Python 3.11 on macOS (Apple M4 Pro). BoneVQA, its flag control, and the seed-42 runs of Base and of the initial version were trained on CPU. The detectors, the seed-43 controls of the initial version and the FAVP-, LaPA- and Lens-style models were trained on the MPS backend; for the VQA models among them, the gradients were checked against the CPU before each run (`mps_qualification.json`). The fine-tuned vision-language models were trained on a cloud GPU. The analysis scripts run on CPU.
+The scripts were run with Python 3.11 on macOS (Apple M4 Pro). BoneVQA, its flag control, Base-Joint, and the seed-42 runs of Base and of the initial version were trained on CPU. The detectors, the seed-43 controls of the initial version and the FAVP-, LaPA- and Lens-style models were trained on the MPS backend; for the VQA models among them, the gradients were checked against the CPU before each run (`mps_qualification.json`). The fine-tuned vision-language models were trained on a cloud GPU. The analysis scripts run on CPU.
 
 ## Where each result of the article comes from
 
@@ -69,20 +70,21 @@ Run from the repository root after `python tools/relocate.py`, with `PY=python` 
 
 | Result | Stored files | Command |
 |---|---|---|
-| Table III, rows 1–4: leakage audit of the earlier pipeline | code and protocols in `exp4_multiseed/`, `mandatory_experiments_20261011/` | needs images and weights |
-| Table III, rows 5–7: detector proposals, lesion boxes on fractured images only, exact lesion boxes | `refactor_v2/reports/thesis_v4_checks_v1/SUMMARY.json` (`V4.reference`, `V4.annotation_leak`, `V4.iou100`) | needs images and weights |
-| Table IV, Fig. 6: development steps, detector alone, second seed, Holm correction over eight contrasts | `claims.json` | *CPU* `$PY -I paper_access/analysis/claims.py` |
-| Table V: models without detector output | `claims_models.json`; vision-language models in `v4_grounded_next/runs/vlm_zeroshot/`, `runs/vlm_lora/` | *CPU* `claims_models.py`; `v4_grounded_next/scripts/vlm_zeroshot.py`, `vlm_lora_colab.py` need images and a GPU |
-| Tables VI and VII: question groups, blank and swapped images, macro-average and balanced accuracy, rule-based baseline | `qa_location.json`, `qa_audit.json`, `revision_v9.json`, `revision_v9_rules.json` | *CPU* `qa_location.py`, `qa_audit.py`, `revision_v9.py`; `revision_v9_rules.py` needs the BiomedCLIP features written by `refactor_v2/experiments/access_image_baselines_v1.py` |
-| Table VIII, Fig. 7: evidence models, Base + presence, Base + S and Base + Sτ (logistic regression fitted on calibration and model-val images) | `stats_same_boxes.json`, `strata_reliability.json` | *CPU* `stats_same_boxes.py`, `strata_reliability.py` |
+| Table IV, rows 1–4: leakage audit of the earlier pipeline | code and protocols in `exp4_multiseed/`, `mandatory_experiments_20261011/` | needs images and weights |
+| Table IV, rows 5–7: detector proposals, lesion boxes on fractured images only, exact lesion boxes | `refactor_v2/reports/thesis_v4_checks_v1/SUMMARY.json` (`V4.reference`, `V4.annotation_leak`, `V4.iou100`) | needs images and weights |
+| Table V, Fig. 6: development steps, detector alone, second seed, Holm correction over eight contrasts | `claims.json` | *CPU* `$PY -I paper_access/analysis/claims.py` |
+| Table VI: models without detector output | `claims_models.json`; vision-language models in `v4_grounded_next/runs/vlm_zeroshot/`, `runs/vlm_lora/` | *CPU* `claims_models.py`; `v4_grounded_next/scripts/vlm_zeroshot.py`, `vlm_lora_colab.py` need images and a GPU |
+| Tables VII and VIII: question groups, blank and swapped images, macro-average and balanced accuracy, rule-based baseline | `qa_location.json`, `qa_audit.json`, `revision_v9.json`, `revision_v9_rules.json` | *CPU* `qa_location.py`, `qa_audit.py`, `revision_v9.py`; `revision_v9_rules.py` needs the BiomedCLIP features written by `refactor_v2/experiments/access_image_baselines_v1.py` |
+| Table IX, Fig. 7: evidence models, Base + presence, Base + S and Base + Sτ (logistic regression fitted on calibration and model-val images) | `stats_same_boxes.json`, `strata_reliability.json` | *CPU* `stats_same_boxes.py`, `strata_reliability.py` |
 | Detector statistics added to every model under one protocol | `revision_v9_fusion.json`; held-out predictions in `v4_grounded_next/runs/revision_v9/preds/` | *CPU* `revision_v9_fusion.py`; the predictions come from `run_A_mobilenet.sh`, `run_A_vlm.sh`, `biomedclip_calval.py`, `jf_modelval.py` (need images or weights) |
-| Table IX, Fig. 8: content interventions on the trained model, five folds, two seeds | `content_controls.json`; predictions, protocol and its SHA-256 in `v4_grounded_next/runs/jf_controls/` | *CPU* `content_controls.py`; `jf_controls/interventions.py` needs images and weights |
-| Table X: flag model of the final configuration | `flag_folds_01234.json`, `flag_interim.json` (folds 0–2); predictions `yolo_ablation/fold_<f>/JFctrl_flag_*.json`; `jf_controls/AMENDMENT_1.md` | *CPU* `flag_interim.py 0,1,2,3,4`; training: `yolo_pilot/code/lane_jfctrl.sh` |
-| Table X: flag, grid and placebo models of the initial version, Holm correction | `refactor_v2/reports/access_v1/contrasts.json` | *CPU* from `refactor_v2/`: `python -m experiments.access_contrasts_v1 contrasts` |
+| Table X, Fig. 8: content interventions on the trained model, five folds, two seeds | `content_controls.json`; predictions, protocol and its SHA-256 in `v4_grounded_next/runs/jf_controls/` | *CPU* `content_controls.py`; `jf_controls/interventions.py` needs images and weights |
+| Table XI: flag model of the final configuration | `flag_folds_01234.json`, `flag_interim.json` (folds 0–2); predictions `yolo_ablation/fold_<f>/JFctrl_flag_*.json`; `jf_controls/AMENDMENT_1.md` | *CPU* `flag_interim.py 0,1,2,3,4`; training: `yolo_pilot/code/lane_jfctrl.sh` |
+| Table XI: flag, grid and placebo models of the initial version, Holm correction | `refactor_v2/reports/access_v1/contrasts.json` | *CPU* from `refactor_v2/`: `python -m experiments.access_contrasts_v1 contrasts` |
+| Table XI: Base-Joint, the region-free model on the joint schedule (24–25 December 2026, post hoc) | `base_joint.json`, `base_joint_auroc_folds.json`; predictions `yolo_ablation/fold_<f>/JFctrl_base_*.json`; protocol `jf_controls/AMENDMENT_2_BASE_JOINT.md`, deviation `AMENDMENT_2_DEVIATIONS.md` | *CPU* `base_joint.py`, `base_joint_auroc.py`; training: `yolo_pilot/code/lane_basejoint.sh` (`v4_grounded_next/scripts/base_joint.py`) needs images and weights |
 | Fig. 9: region content at two proposal thresholds, five folds | `revision_v9_threshold.json`; predictions `revision_v9/preds/r284_fold<f>.json` | *CPU* `revision_v9_threshold.py`; `revision_v9/run_B.sh` needs images and weights |
 | External radiographs, GRAZPEDWRI-DX: locked evaluation with AUROC and AUPRC as primary measures (`PROTOCOL.md`, 3 December 2026) | `paper_jf/results/external_jf.json`, `v4_grounded_next/runs/external_grazped/` (protocol, hashes, predictions); `revision_v9_ext.json` (the same AUPRC recomputed, and the internal contrasts on folds 1–4) | *CPU* `paper_jf/analysis/ext_analyze.py` (the box metrics are recomputed only if `folder_structure.zip` of the dataset is in `.evaluation_runtime/data/external_grazpedwri/raw/`; otherwise the stored values are kept), `revision_v9_ext.py` |
 | External radiographs, MURA normal studies: protocol and aggregate results only | `paper_jf/results/external_mura.json`, `v4_grounded_next/runs/external_mura/PROTOCOL.md` | `paper_jf/analysis/mura_ext.py`, `mura_analyze.py` (need MURA from its owners) |
-| Selective answering | `paper_jf/results/pack1.json`, `strata_reliability.json` | *CPU* `paper_jf/analysis/pack1.py`, `strata_reliability.py` |
+| Table XII, selective answering | `paper_jf/results/pack1.json`, `strata_reliability.json` | *CPU* `paper_jf/analysis/pack1.py`, `strata_reliability.py` |
 | Tumor questions | `btxrd_ci.json`, `revision_v9_btxrd.json` (without near-duplicates) | *CPU* `btxrd_ci.py`, `revision_v9_btxrd.py` |
 | Result figures | `paper_access/figures/` (generated) | *CPU* `figs.py evidence gain mech`, `figs_v9.py threshold` |
 
@@ -92,21 +94,22 @@ Run from the repository root after `python tools/relocate.py`, with `PY=python` 
 |---|---|---|
 | S1 grouping and near-duplicates | `strata_reliability.json`, `dup_check.json` | *CPU* `strata_reliability.py`; `dup_check.py` needs images |
 | S2 detector thresholds | `yolo_pilot/runs/summary_final/summary.json`, `yolo_pilot/runs/eval/fold0_fa.json`, `yolo_pilot/runs/sweep_analysis/fold0.json` | *CPU* `python3 -I yolo_pilot/code/summary_final.py`; `eval_detectors.py`, `sweep_analysis.py report` |
-| S3 content interventions, flag control, two thresholds | as for Tables IX and X and Fig. 9 | |
+| S3 content interventions, flag control, two thresholds | as for Tables X and XI and Fig. 9 | |
 | S4 detector × training regime, fold 0; contrasts by fold | `paper_jf/results/regime_factorial_fold0.json`, `claims.json` | *CPU* `paper_jf/analysis/regime_factorial_fold0.py`, `claims.py` |
-| S5 detector situations, matched operating points | `strata_reliability.json`, `stats_same_boxes.json` | *CPU* as for Table VIII |
-| S6 question templates and accuracy by type | `qa_audit.json`, `qa_location.json`, `revision_v9.json`, `revision_v9_rules.json`, `paper_jf/results/qa_families.json` | as for Tables VI and VII |
+| S5 detector situations, matched operating points | `strata_reliability.json`, `stats_same_boxes.json` | *CPU* as for Table IX |
+| S6 question templates and accuracy by type | `qa_audit.json`, `qa_location.json`, `revision_v9.json`, `revision_v9_rules.json`, `paper_jf/results/qa_families.json` | as for Tables VII and VIII |
 | S7 external radiographs | `ext_extra.json`, `ext_agnostic_stats.json`, `grazped_*.json`, `revision_v9_ext.json` | *CPU* `ext_extra.py`, `ext_agnostic_stats.py`, `revision_v9_ext.py`; `ext_y1.py`, `ext_agnostic_jf.py` need images and weights |
 | S8 reliability | `strata_reliability.json`, `paper_jf/results/pack1.json` | *CPU* `strata_reliability.py`, `paper_jf/analysis/pack1.py` |
 | S9 image quality | `thesis_jf/rutgon_20261222/analysis/input/`, `input_ci.json` | *CPU* `python thesis_jf/rutgon_20261222/analysis/input_ci.py`; `input_run.sh` needs images and weights |
 | S10 other models | `paper_jf/results/compare_methods.json`, `revision_v9_fusion.json` | *CPU* `paper_jf/analysis/compare_methods.py`, `revision_v9_fusion.py` |
 | S11 tumor questions and knowledge graph | `btxrd_ci.json`, `qa_audit.json`; `v4_grounded_next/runs/joint/`, `runs/joint_pooled/`, `runs/crossfit_yolo_joint_btcf/` | *CPU* `btxrd_ci.py`; other commands in [`thesis_jf/README.md`](thesis_jf/README.md) |
+| S14 Base-Joint | `base_joint.json`, `base_joint_auroc_folds.json` | *CPU* `base_joint.py`, `base_joint_auroc.py` |
 
 `vlm_fusion.py` and `vlm_fusion.json` are kept for the record and are not used in the article: they add detector statistics to the fine-tuned vision-language models by cross-fitting inside the test fold, which uses labels of other test images.
 
 Training settings of BoneVQA (loss, optimizer, schedule, LoRA) are in Section III-C of the article and Table S44 of the Supplementary Material; the code is `v4_grounded_next/scripts/train_joint.py` and `v4_grounded_next/vg/trainer.py`, and each run stores its configuration in `v4_grounded_next/runs/arms/`.
 
-Protocols, with what was fixed before each prediction run, are stored next to the predictions (`PROTOCOL.md`, `AMENDMENT_1.md`). The analyses of 24 December 2026 (`revision_v9*`) are exploratory, because the test folds had been used before.
+Protocols, with what was fixed before each prediction run, are stored next to the predictions (`PROTOCOL.md`, `AMENDMENT_1.md`, `AMENDMENT_2_BASE_JOINT.md`). The analyses of 24 December 2026 (`revision_v9*`) are exploratory, because the test folds had been used before.
 
 `dataset.csv` of FracAtlas and of GRAZPEDWRI-DX (image-level labels, CC BY 4.0) are included unchanged because the scripts read them. The bone knowledge graph and its knowledge cards are not included: the graph is mapped to the Radiology Gamuts Ontology, whose CC BY-NC-ND license does not allow redistribution of a derived graph.
 
