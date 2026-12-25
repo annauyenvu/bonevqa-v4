@@ -1,4 +1,4 @@
-"""Mean per-fold AUROC of the models of base_joint.py (AUROC column of the Base-Joint table in Supplementary Section S14).
+"""Mean per-fold AUROC of the models of base_joint.py (AUROC column of the Base-Joint table in Supplementary Section S7).
 Base-Joint and the fusions are rebuilt by the first lines of base_joint.py, which stays as it was when its protocol was written.
 OMP_NUM_THREADS=4 python -I base_joint_auroc.py"""
 import sys; from pathlib import Path
